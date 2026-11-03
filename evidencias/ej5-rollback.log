@@ -1,0 +1,27 @@
+$ scripts/rollback.sh reservas:v2
+==> Reversión a reservas:v2
+==> Desplegando reservas:v2
+ Container reservas-postgres-1 Running 
+ Container reservas-app-1 Recreate 
+ Container reservas-app-1 Recreated 
+ Container reservas-postgres-1 Waiting 
+ Container reservas-postgres-1 Healthy 
+ Container reservas-app-1 Starting 
+ Container reservas-app-1 Started 
+ Container reservas-postgres-1 Waiting 
+ Container reservas-app-1 Waiting 
+ Container reservas-postgres-1 Healthy 
+ Container reservas-app-1 Healthy 
+==> reservas:v2 desplegada y saludable
+NAME                  IMAGE                  COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+reservas-app-1        reservas:v2            "java -XX:MaxRAMPerc…"   app        20 seconds ago   Up 17 seconds (healthy)   0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+reservas-postgres-1   postgres:18.6-alpine   "docker-entrypoint.s…"   postgres   12 minutes ago   Up 12 minutes (healthy)   127.0.0.1:5433->5432/tcp
+==> Prueba de humo contra http://localhost:8090
+  ok  health UP
+  ok  versión desplegada: {"app":{"version":"1.0.0-v2"}}
+  ok  sin credenciales responde 401
+  ok  reserva creada (edb9be2e-8238-46f1-ad4a-e9cc9136f42f)
+  ok  reserva consultada
+  ok  reserva cancelada
+==> Prueba de humo superada
+código de salida: 0

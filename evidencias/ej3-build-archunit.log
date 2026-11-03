@@ -1,0 +1,360 @@
+﻿2026-11-03T01:30:18.5340957Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261021.618
+Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+Build Date: 2026-10-21T00:45:21Z
+Worker ID: {19ef037b-6f83-493b-a7e9-cefa1d38cc31}
+Region: northcentralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261025.179.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-java@v6' (SHA:b843ebf9b913146b38da2eaa7aeddf76074ae1ad)
+Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: Build, pruebas, cobertura y arquitectura
+##[group]Run actions/checkout@v7
+with:
+  repository: EthianWhor/DYAS-DevSecOps
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: EthianWhor/DYAS-DevSecOps
+##[group]Getting Git version info
+Working directory is '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+[command]/usr/bin/git version
+git version 2.56.0
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/41364ca2-2373-4520-a88a-170404ac0e5a' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Deleting the contents of '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/
+[command]/usr/bin/git remote add origin https://github.com/EthianWhor/DYAS-DevSecOps
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path /home/runner/work/_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +07031a6d857c7afeaf81281d96aafa644484271f:refs/remotes/pull/4/merge
+From https://github.com/EthianWhor/DYAS-DevSecOps
+ * [new ref]         07031a6d857c7afeaf81281d96aafa644484271f -> pull/4/merge
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force refs/remotes/pull/4/merge
+Note: switching to 'refs/remotes/pull/4/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 07031a6 Merge 3cfa7088773f60dc1703bee34fb948929dd87fdf into 09df4be5012225ea6e82c0a0dcc70aa0103b0b90
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+07031a6d857c7afeaf81281d96aafa644484271f
+##[group]Run actions/setup-java@v6
+with:
+  distribution: temurin
+  java-version: 21
+  cache: maven
+  java-package: jdk
+  check-latest: false
+  force-download: false
+  set-default: true
+  server-id: github
+  mvn-repositories-include-central: true
+  mvn-repositories-prioritize-central: true
+  overwrite-settings: true
+  cache-read-only: false
+  job-status: success
+  token: ***
+  show-download-progress: false
+  problem-matcher: true
+##[endgroup]
+##[group]Installed distributions
+Resolved Java 21.0.13+9 from tool-cache
+Setting Java 21.0.13+9 as the default
+
+Java configuration:
+  Distribution: temurin
+  Version: 21.0.13+9
+  Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+
+##[endgroup]
+Creating settings.xml with server-id: github
+Creating toolchains.xml for JDK version 21 from temurin
+Writing to /home/runner/.m2/settings.xml
+Writing to /home/runner/.m2/toolchains.xml
+Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+Cache hit for: setup-java-Linux-x64-maven-c01f26f123c84890433d4e63e8dc245baaf9b2e2ef7a41e35bc44b713b224ca9
+Received 134217728 of 134628569 (99.7%), 128.0 MBs/sec
+Received 134628569 of 134628569 (100.0%), 125.9 MBs/sec
+Cache Size: ~128 MB (134628569 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/33b9a211-c74b-404f-b913-d640057c5960/cache.tzst -P -C /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: setup-java-Linux-x64-maven-c01f26f123c84890433d4e63e8dc245baaf9b2e2ef7a41e35bc44b713b224ca9
+##[group]Run mvn -B -ntp compile
+mvn -B -ntp compile
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< edu.unisabana.dyas:reservas-salas >------------------
+[INFO] Building Taller DevSecOps - Reservas de salas de estudio 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (preparar-agente) @ reservas-salas ---
+[INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ reservas-salas ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ reservas-salas ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 20 source files with javac [debug parameters release 21] to target/classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.016 s
+[INFO] Finished at: 2026-11-03T01:30:27Z
+[INFO] ------------------------------------------------------------------------
+##[group]Run mvn -B -ntp test -Dtest=ArquitecturaTest -Dsurefire.failIfNoSpecifiedTests=false
+mvn -B -ntp test -Dtest=ArquitecturaTest -Dsurefire.failIfNoSpecifiedTests=false
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< edu.unisabana.dyas:reservas-salas >------------------
+[INFO] Building Taller DevSecOps - Reservas de salas de estudio 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (preparar-agente) @ reservas-salas ---
+[INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ reservas-salas ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ reservas-salas ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ reservas-salas ---
+[INFO] skip non existing resourceDirectory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ reservas-salas ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ reservas-salas ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.unisabana.dyas.reservas.ArquitecturaTest
+01:30:35.521 [main] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.13
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.295 s <<< FAILURE! -- in edu.unisabana.dyas.reservas.ArquitecturaTest
+[ERROR] edu.unisabana.dyas.reservas.ArquitecturaTest.dominioNoDependeDeFrameworks -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.AssertionError: 
+Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package '..dominio..' should depend on classes that reside in any package ['org.springframework..', 'jakarta.persistence..', 'org.hibernate..', 'jakarta.validation..', 'tools.jackson..', 'com.fasterxml.jackson..'], because las reglas de negocio deben poder probarse y reutilizarse sin Spring ni JPA' was violated (1 times):
+Method <edu.unisabana.dyas.reservas.dominio.Reserva.nueva(java.lang.String, java.lang.String, java.time.LocalDate, java.time.LocalTime, java.time.LocalTime, java.lang.String, java.time.LocalDate)> calls method <org.springframework.util.StringUtils.hasText(java.lang.String)> in (Reserva.java:62)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.assertNoViolation(ArchRule.java:94)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.check(ArchRule.java:86)
+	at com.tngtech.archunit.lang.ArchRule$Factory$SimpleArchRule.check(ArchRule.java:165)
+	at com.tngtech.archunit.junit.internal.ArchUnitTestDescriptor$ArchUnitRuleDescriptor.execute(ArchUnitTestDescriptor.java:168)
+	at com.tngtech.archunit.junit.internal.ArchUnitTestDescriptor$ArchUnitRuleDescriptor.execute(ArchUnitTestDescriptor.java:151)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ArquitecturaTest.dominioNoDependeDeFrameworks Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package '..dominio..' should depend on classes that reside in any package ['org.springframework..', 'jakarta.persistence..', 'org.hibernate..', 'jakarta.validation..', 'tools.jackson..', 'com.fasterxml.jackson..'], because las reglas de negocio deben poder probarse y reutilizarse sin Spring ni JPA' was violated (1 times):
+Method <edu.unisabana.dyas.reservas.dominio.Reserva.nueva(java.lang.String, java.lang.String, java.time.LocalDate, java.time.LocalTime, java.time.LocalTime, java.lang.String, java.time.LocalDate)> calls method <org.springframework.util.StringUtils.hasText(java.lang.String)> in (Reserva.java:62)
+[INFO] 
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.022 s
+[INFO] Finished at: 2026-11-03T01:30:37Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project reservas-salas: There are test failures.
+[ERROR] 
+[ERROR] See /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+##[error]Process completed with exit code 1.
+##[group]Run if [ -f target/site/jacoco/jacoco.csv ]; then
+if [ -f target/site/jacoco/jacoco.csv ]; then
+  awk -F, 'NR>1 && $2 ~ /dominio/ {f+=$8; c+=$9} END {if (f+c > 0) printf "### Cobertura de líneas del dominio: %.1f %%\n", 100*c/(f+c)}' \
+    target/site/jacoco/jacoco.csv >> "$GITHUB_STEP_SUMMARY"
+fi
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+##[group]Run actions/upload-artifact@v7
+with:
+  name: reportes-pruebas
+  path: target/surefire-reports/
+target/failsafe-reports/
+target/site/jacoco/
+
+  if-no-files-found: ignore
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+Multiple search paths detected. Calculating the least common ancestor of all paths
+The least common ancestor is /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target. This will be the root directory of the artifact
+With the provided path, there will be 2 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: reportes-pruebas.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 5605
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is 8c81d3fc91694d42e13b3824a15b18b06a0af966aac969515f665f8549518f94
+Finalizing artifact upload
+Artifact reportes-pruebas successfully finalized. Artifact ID 13196087515
+Artifact reportes-pruebas has been successfully uploaded! Final size is 5605 bytes. Artifact ID is 13196087515
+Artifact download URL: https://github.com/EthianWhor/DYAS-DevSecOps/actions/runs/41560105650/artifacts/13196087515
+Post job cleanup.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.0
+Temporarily overriding HOME='/home/runner/work/_temp/819516b6-91f4-4dd3-975b-104867f7aacb' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+/home/runner/work/_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-4cc891a9\-b415\-41c6\-b01c\-701c80eab6bb\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-4cc891a9\-b415\-41c6\-b01c\-701c80eab6bb\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-4cc891a9\-b415\-41c6\-b01c\-701c80eab6bb\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-4cc891a9\-b415\-41c6\-b01c\-701c80eab6bb\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-4cc891a9-b415-41c6-b01c-701c80eab6bb.config'
+Cleaning up orphan processes

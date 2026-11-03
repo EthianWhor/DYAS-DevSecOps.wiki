@@ -1,0 +1,16 @@
+$ sin credenciales
+HTTP 401
+$ crear reserva B-201 (GESTOR)
+{"id":"8b3428b3-d99c-4158-89ee-28fffdba369e","sala":"B-201","responsable":"ana.perez@unisabana.edu.co","fecha":"2030-01-15","inicio":"10:00:00","fin":"12:00:00","estado":"ACTIVA","registradaPor":"gestor"}
+HTTP 201
+$ repetir la misma reserva (sala ocupada)
+{"detail":"La sala B-201 ya está reservada en ese horario","instance":"/api/reservas","status":409,"title":"Conflict"}
+HTTP 409
+$ consultar el día (CONSULTA)
+[{"id":"8b3428b3-d99c-4158-89ee-28fffdba369e","sala":"B-201","responsable":"ana.perez@unisabana.edu.co","fecha":"2030-01-15","inicio":"10:00:00","fin":"12:00:00","estado":"ACTIVA","registradaPor":"gestor"}]
+HTTP 200
+$ intentar crear con el rol CONSULTA
+HTTP 403
+$ reserva inválida (correo externo)
+{"detail":"El responsable debe tener un correo @unisabana.edu.co","instance":"/api/reservas","status":400,"title":"Bad Request"}
+HTTP 400

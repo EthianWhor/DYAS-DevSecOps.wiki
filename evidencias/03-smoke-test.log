@@ -1,0 +1,14 @@
+$ scripts/smoke-test.sh local
+==> Prueba de humo contra http://localhost:8090
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+  ok  health UP
+  ok  versión local
+  ok  sin credenciales responde 401
+  ok  reserva creada (075c29f9-6c79-4a16-9f02-fc97af6bf5d2)
+  ok  reserva consultada
+  ok  reserva cancelada
+==> Prueba de humo superada
+código de salida: 0

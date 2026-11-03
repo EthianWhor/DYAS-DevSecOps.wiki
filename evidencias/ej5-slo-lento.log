@@ -1,0 +1,157 @@
+$ scripts/slo.sh
+ Container reservas-k6-run-6131848d3c85 Creating 
+ Container reservas-k6-run-6131848d3c85 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /perf/slo.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m0s max duration (incl. graceful stop):
+              * slo: 20.00 iterations/s for 30s (maxVUs: 10-50, gracefulStop: 30s)
+
+
+running (0m01.0s), 15/15 VUs, 0 complete and 0 interrupted iterations
+slo    [   3% ] 15/15 VUs  01.0s/30s  20.00 iters/s
+
+running (0m02.0s), 25/25 VUs, 0 complete and 0 interrupted iterations
+slo    [   7% ] 25/25 VUs  02.0s/30s  20.00 iters/s
+
+running (0m03.0s), 14/33 VUs, 23 complete and 0 interrupted iterations
+slo    [  10% ] 14/33 VUs  03.0s/30s  20.00 iters/s
+
+running (0m04.0s), 12/33 VUs, 45 complete and 0 interrupted iterations
+slo    [  13% ] 12/33 VUs  04.0s/30s  20.00 iters/s
+
+running (0m05.0s), 13/33 VUs, 64 complete and 0 interrupted iterations
+slo    [  17% ] 13/33 VUs  05.0s/30s  20.00 iters/s
+
+running (0m06.0s), 12/33 VUs, 85 complete and 0 interrupted iterations
+slo    [  20% ] 12/33 VUs  06.0s/30s  20.00 iters/s
+
+running (0m07.0s), 12/33 VUs, 105 complete and 0 interrupted iterations
+slo    [  23% ] 12/33 VUs  07.0s/30s  20.00 iters/s
+
+running (0m08.0s), 13/33 VUs, 124 complete and 0 interrupted iterations
+slo    [  27% ] 13/33 VUs  08.0s/30s  20.00 iters/s
+
+running (0m09.0s), 12/33 VUs, 145 complete and 0 interrupted iterations
+slo    [  30% ] 12/33 VUs  09.0s/30s  20.00 iters/s
+
+running (0m10.0s), 12/33 VUs, 165 complete and 0 interrupted iterations
+slo    [  33% ] 12/33 VUs  10.0s/30s  20.00 iters/s
+
+running (0m11.0s), 12/33 VUs, 185 complete and 0 interrupted iterations
+slo    [  37% ] 12/33 VUs  11.0s/30s  20.00 iters/s
+
+running (0m12.0s), 12/33 VUs, 205 complete and 0 interrupted iterations
+slo    [  40% ] 12/33 VUs  12.0s/30s  20.00 iters/s
+
+running (0m13.0s), 12/33 VUs, 225 complete and 0 interrupted iterations
+slo    [  43% ] 12/33 VUs  13.0s/30s  20.00 iters/s
+
+running (0m14.0s), 13/33 VUs, 244 complete and 0 interrupted iterations
+slo    [  47% ] 13/33 VUs  14.0s/30s  20.00 iters/s
+
+running (0m15.0s), 12/33 VUs, 265 complete and 0 interrupted iterations
+slo    [  50% ] 12/33 VUs  15.0s/30s  20.00 iters/s
+
+running (0m16.0s), 12/33 VUs, 285 complete and 0 interrupted iterations
+slo    [  53% ] 12/33 VUs  16.0s/30s  20.00 iters/s
+
+running (0m17.0s), 12/33 VUs, 305 complete and 0 interrupted iterations
+slo    [  57% ] 12/33 VUs  17.0s/30s  20.00 iters/s
+
+running (0m18.0s), 12/33 VUs, 325 complete and 0 interrupted iterations
+slo    [  60% ] 12/33 VUs  18.0s/30s  20.00 iters/s
+
+running (0m19.0s), 12/33 VUs, 345 complete and 0 interrupted iterations
+slo    [  63% ] 12/33 VUs  19.0s/30s  20.00 iters/s
+
+running (0m20.0s), 12/33 VUs, 365 complete and 0 interrupted iterations
+slo    [  67% ] 12/33 VUs  20.0s/30s  20.00 iters/s
+
+running (0m21.0s), 12/33 VUs, 385 complete and 0 interrupted iterations
+slo    [  70% ] 12/33 VUs  21.0s/30s  20.00 iters/s
+
+running (0m22.0s), 12/33 VUs, 405 complete and 0 interrupted iterations
+slo    [  73% ] 12/33 VUs  22.0s/30s  20.00 iters/s
+
+running (0m23.0s), 13/33 VUs, 424 complete and 0 interrupted iterations
+slo    [  77% ] 13/33 VUs  23.0s/30s  20.00 iters/s
+
+running (0m24.0s), 12/33 VUs, 445 complete and 0 interrupted iterations
+slo    [  80% ] 12/33 VUs  24.0s/30s  20.00 iters/s
+
+running (0m25.0s), 12/33 VUs, 465 complete and 0 interrupted iterations
+slo    [  83% ] 12/33 VUs  25.0s/30s  20.00 iters/s
+
+running (0m26.0s), 12/33 VUs, 485 complete and 0 interrupted iterations
+slo    [  87% ] 12/33 VUs  26.0s/30s  20.00 iters/s
+
+running (0m27.0s), 12/33 VUs, 505 complete and 0 interrupted iterations
+slo    [  90% ] 12/33 VUs  27.0s/30s  20.00 iters/s
+
+running (0m28.0s), 12/33 VUs, 525 complete and 0 interrupted iterations
+slo    [  93% ] 12/33 VUs  28.0s/30s  20.00 iters/s
+
+running (0m29.0s), 13/33 VUs, 544 complete and 0 interrupted iterations
+slo    [  97% ] 13/33 VUs  29.0s/30s  20.00 iters/s
+
+running (0m30.0s), 12/33 VUs, 565 complete and 0 interrupted iterations
+slo    [ 100% ] 12/33 VUs  30.0s/30s  20.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=668.18ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 816     26.631705/s
+    checks_succeeded...: 100.00% 816 out of 816
+    checks_failed......: 0.00%   0 out of 816
+
+    ✓ consulta responde 200
+    ✓ crear responde 201 o 409
+    ✓ cancelar responde 200
+
+    HTTP
+    http_req_duration..............: avg=482.9ms  min=9.78ms   med=606.52ms max=2.71s p(90)=614.34ms p(95)=668.18ms
+      { expected_response:true }...: avg=482.9ms  min=9.78ms   med=606.52ms max=2.71s p(90)=614.34ms p(95)=668.18ms
+    http_req_failed................: 0.00%  0 out of 816
+    http_reqs......................: 816    26.631705/s
+
+    EXECUTION
+    dropped_iterations.............: 23     0.750649/s
+    iteration_duration.............: avg=682.37ms min=604.79ms med=608.49ms max=3.71s p(90)=660.73ms p(95)=795.38ms
+    iterations.....................: 578    18.864124/s
+    vus............................: 12     min=12       max=25
+    vus_max........................: 33     min=15       max=33
+
+    NETWORK
+    data_received..................: 348 kB 11 kB/s
+    data_sent......................: 157 kB 5.1 kB/s
+
+
+
+
+running (0m30.6s), 00/33 VUs, 578 complete and 0 interrupted iterations
+slo  ✓ [ 100% ] 00/33 VUs  30s  20.00 iters/s
+time="2026-11-03T01:42:01Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+
+código de salida: 99

@@ -1,0 +1,395 @@
+﻿2026-11-03T01:31:43.9485469Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261021.618
+Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+Build Date: 2026-10-21T00:45:21Z
+Worker ID: {28a3be86-18fc-4aff-bac5-d4cee96fd256}
+Region: eastus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261025.179.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: Imagen Docker y escaneo (Trivy)
+##[group]Run actions/checkout@v7
+with:
+  repository: EthianWhor/DYAS-DevSecOps
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: EthianWhor/DYAS-DevSecOps
+##[group]Getting Git version info
+Working directory is '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+[command]/usr/bin/git version
+git version 2.56.0
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/728f06ea-31a3-43fd-a412-9a366e1d15f5' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Deleting the contents of '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/
+[command]/usr/bin/git remote add origin https://github.com/EthianWhor/DYAS-DevSecOps
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path /home/runner/work/_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +963b403b99f62a122f43787fb04c5718c6cfc9c4:refs/remotes/pull/2/merge
+From https://github.com/EthianWhor/DYAS-DevSecOps
+ * [new ref]         963b403b99f62a122f43787fb04c5718c6cfc9c4 -> pull/2/merge
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+Note: switching to 'refs/remotes/pull/2/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 963b403 Merge 6ccbcbcbac8ddb11930e1a22b90284733a6a1f6f into 09df4be5012225ea6e82c0a0dcc70aa0103b0b90
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+963b403b99f62a122f43787fb04c5718c6cfc9c4
+##[group]Run docker compose --env-file .env.example config --quiet
+docker compose --env-file .env.example config --quiet
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run docker build --build-arg VERSION="ci-${GITHUB_SHA::7}" -t reservas:ci .
+docker build --build-arg VERSION="ci-${GITHUB_SHA::7}" -t reservas:ci .
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.54kB done
+#1 DONE 0.0s
+
+#2 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [auth] library/maven:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-21-noble
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble
+#5 DONE 0.3s
+
+#4 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-21-noble
+#4 DONE 0.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 296B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 68.11kB 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#8 resolve docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13 0.0s done
+#8 sha256:eb378d10a5e113f51ec9e0ac004a0fb7c26fa6608ca1b186510b42f2f8b551e0 2.46kB / 2.46kB 0.0s done
+#8 sha256:0cd29446e044422c73b427bd05b754e54704f32085bb1b809ccdfc1fda5580e2 159B / 159B 0.0s done
+#8 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 17.83MB / 53.10MB 0.2s
+#8 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 16.97MB / 16.97MB 0.2s done
+#8 sha256:7a48b8f0e5c73d0cc2a85b008978396aa19d253dc1b96fdb0b769ee6dcbeca4a 29.77MB / 29.77MB 0.3s done
+#8 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 39.85MB / 53.10MB 0.3s
+#8 extracting sha256:7a48b8f0e5c73d0cc2a85b008978396aa19d253dc1b96fdb0b769ee6dcbeca4a
+#8 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 53.10MB / 53.10MB 0.4s done
+#8 extracting sha256:7a48b8f0e5c73d0cc2a85b008978396aa19d253dc1b96fdb0b769ee6dcbeca4a 1.3s done
+#8 DONE 1.6s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 resolve docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 0.0s done
+#9 sha256:405aa165b3ac61a5d93c2398a95cdd881401cceda86849dde23f6293310b70c0 154B / 154B 0.0s done
+#9 sha256:a466b9e11010eac13b4d1ac50894b683c5fbc95be50dc4dedcdec9c979f98f96 851B / 851B 0.0s done
+#9 sha256:1bf7f7b7d02f74fa2a38d4325c84dcaf0e91faae8e30f221d86c841b0c4f6647 9.36MB / 9.36MB 0.1s done
+#9 sha256:f1408710f65cf2f33054c8d5b33ab1f5684c9ffcfc81bc01e550faec04fa9d0b 157B / 157B 0.0s done
+#9 sha256:49cf9009e0af3adc96baebc58dcde451a6858961e0c027ba7f7ba3075e7240ba 2.46kB / 2.46kB 0.0s done
+#9 sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 24.96MB / 24.96MB 0.2s done
+#9 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 158.12MB / 158.12MB 0.9s done
+#9 sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1 22.95MB / 22.95MB 0.2s done
+#9 sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba 29.76MB / 29.76MB 0.2s done
+#9 extracting sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba
+#9 extracting sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba 1.0s done
+#9 extracting sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1
+#9 ...
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#8 extracting sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 0.5s done
+#8 DONE 2.1s
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#8 extracting sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515
+#8 ...
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1 0.6s done
+#9 DONE 2.3s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318
+#9 ...
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#8 extracting sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 0.8s done
+#8 DONE 3.0s
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#8 extracting sha256:0cd29446e044422c73b427bd05b754e54704f32085bb1b809ccdfc1fda5580e2 done
+#8 extracting sha256:eb378d10a5e113f51ec9e0ac004a0fb7c26fa6608ca1b186510b42f2f8b551e0 done
+#8 DONE 3.0s
+
+#10 [stage-1 2/4] RUN groupadd --system --gid 10001 reservas  && useradd --system --uid 10001 --gid reservas --no-create-home --shell /usr/sbin/nologin reservas
+#10 0.205 useradd warning: reservas's uid 10001 is greater than SYS_UID_MAX 999
+#10 ...
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 1.7s done
+#9 DONE 4.0s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:f1408710f65cf2f33054c8d5b33ab1f5684c9ffcfc81bc01e550faec04fa9d0b
+#9 extracting sha256:f1408710f65cf2f33054c8d5b33ab1f5684c9ffcfc81bc01e550faec04fa9d0b 0.3s done
+#9 DONE 4.3s
+
+#10 [stage-1 2/4] RUN groupadd --system --gid 10001 reservas  && useradd --system --uid 10001 --gid reservas --no-create-home --shell /usr/sbin/nologin reservas
+#10 DONE 1.9s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:49cf9009e0af3adc96baebc58dcde451a6858961e0c027ba7f7ba3075e7240ba 0.1s done
+#9 extracting sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd
+#9 ...
+
+#11 [stage-1 3/4] WORKDIR /app
+#11 DONE 0.3s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 0.7s done
+#9 extracting sha256:1bf7f7b7d02f74fa2a38d4325c84dcaf0e91faae8e30f221d86c841b0c4f6647 0.1s done
+#9 extracting sha256:a466b9e11010eac13b4d1ac50894b683c5fbc95be50dc4dedcdec9c979f98f96 done
+#9 extracting sha256:405aa165b3ac61a5d93c2398a95cdd881401cceda86849dde23f6293310b70c0 done
+#9 DONE 5.3s
+
+#12 [build 2/6] WORKDIR /app
+#12 DONE 0.0s
+
+#13 [build 3/6] COPY pom.xml .
+#13 DONE 0.0s
+
+#14 [build 4/6] RUN mvn -B -q -ntp dependency:go-offline
+#14 DONE 34.2s
+
+#15 [build 5/6] COPY src ./src
+#15 DONE 0.1s
+
+#16 [build 6/6] RUN mvn -B -q -ntp package -DskipTests
+#16 DONE 5.5s
+
+#17 [stage-1 4/4] COPY --from=build /app/target/reservas.jar app.jar
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 1.7s done
+#18 exporting manifest sha256:ca29404489d7462dc0211375aae8552994d1b5ba9c6682b65836bfc27180a559 done
+#18 exporting config sha256:3441ec10bbc80f5f23923f53b5b855dd2a910fdbe160bf3eafa5d41e23dfb945 done
+#18 exporting attestation manifest sha256:1882d0471e25d1e176c9af80cd803a41cd5ec6e1af597430192440d50c2c72b5 done
+#18 exporting manifest list sha256:6681f3c49dc44d77d4267f80e563950d0d56ea16364c6c769a5f1b1ecbd514ae done
+#18 naming to docker.io/library/reservas:ci done
+#18 unpacking to docker.io/library/reservas:ci
+#18 unpacking to docker.io/library/reservas:ci 0.3s done
+#18 DONE 2.0s
+##[group]Run scripts/escaneo-imagen.sh reservas:ci
+scripts/escaneo-imagen.sh reservas:ci
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+==> Reporte completo: reportes/trivy-imagen.json
+Unable to find image 'aquasec/trivy:0.76.0' locally
+0.76.0: Pulling from aquasec/trivy
+28e25cc2c5e5: Pulling fs layer
+404cb589430b: Pulling fs layer
+2f5cf6d3a5d1: Pulling fs layer
+28e25cc2c5e5: Download complete
+44136fa355b3: Already exists
+7d26bae1715b: Download complete
+41bf5caf73d2: Download complete
+404cb589430b: Download complete
+2f5cf6d3a5d1: Download complete
+404cb589430b: Pull complete
+28e25cc2c5e5: Pull complete
+2f5cf6d3a5d1: Pull complete
+Digest: sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222
+Status: Downloaded newer image for aquasec/trivy:0.76.0
+==> Quality gate: CRITICAL con corrección disponible
+2026-11-03T01:33:03Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-03T01:33:04Z	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-11-03T01:33:04Z	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=136
+2026-11-03T01:33:04Z	INFO	Number of language-specific files	num=1
+2026-11-03T01:33:04Z	INFO	[jar] Detecting vulnerabilities...
+2026-11-03T01:33:04Z	INFO	Table result includes only package filenames. Use '--format json' option to get the full path to the package file.
+
+Report Summary
+
+┌────────────────────────────┬────────┬─────────────────┐
+│           Target           │  Type  │ Vulnerabilities │
+├────────────────────────────┼────────┼─────────────────┤
+│ reservas:ci (ubuntu 24.04) │ ubuntu │        0        │
+├────────────────────────────┼────────┼─────────────────┤
+│ app/app.jar                │  jar   │        1        │
+└────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+Java (jar)
+==========
+Total: 1 (CRITICAL: 1)
+
+┌───────────────────────────────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────┐
+│                  Library                  │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                      Title                      │
+├───────────────────────────────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────┤
+│ org.apache.commons:commons-text (app.jar) │ CVE-2022-42889 │ CRITICAL │ fixed  │ 1.9               │ 1.10.0        │ apache-commons-text: variable interpolation RCE │
+│                                           │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2022-42889      │
+└───────────────────────────────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────┘
+##[error]Process completed with exit code 1.
+##[group]Run actions/upload-artifact@v7
+with:
+  name: reporte-imagen
+  path: reportes/trivy-imagen.json
+reportes/sbom-imagen.cdx.json
+
+  if-no-files-found: ignore
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+##[endgroup]
+Multiple search paths detected. Calculating the least common ancestor of all paths
+The least common ancestor is /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/reportes. This will be the root directory of the artifact
+With the provided path, there will be 1 file uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: reporte-imagen.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 67545
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is d1a6478107607fad1c25ce155942bed1dd1f506f1b7f592e6fec74826dc7e08c
+Finalizing artifact upload
+Artifact reporte-imagen successfully finalized. Artifact ID 13196797661
+Artifact reporte-imagen has been successfully uploaded! Final size is 67545 bytes. Artifact ID is 13196797661
+Artifact download URL: https://github.com/EthianWhor/DYAS-DevSecOps/actions/runs/41560100415/artifacts/13196797661
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.0
+Temporarily overriding HOME='/home/runner/work/_temp/f1eac836-e263-450c-a2ea-c147c55fad90' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+/home/runner/work/_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2e2d4898\-1c6c\-423c\-85f7\-6b9eaf80d00b\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2e2d4898\-1c6c\-423c\-85f7\-6b9eaf80d00b\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2e2d4898\-1c6c\-423c\-85f7\-6b9eaf80d00b\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2e2d4898\-1c6c\-423c\-85f7\-6b9eaf80d00b\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-2e2d4898-1c6c-423c-85f7-6b9eaf80d00b.config'
+Cleaning up orphan processes

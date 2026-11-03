@@ -1,0 +1,493 @@
+﻿2026-11-03T03:02:09.5530574Z Current runner version: '2.338.2'
+Runner name: 'dyas-wsl'
+Runner group name: 'Default'
+Machine name: 'DESKTOP-1GV8PRS'
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+Packages: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: Desplegar y verificar
+##[group]Run actions/checkout@v7
+with:
+  repository: EthianWhor/DYAS-DevSecOps
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  POSTGRES_DB: reservas
+  POSTGRES_USER: reservas
+  POSTGRES_PASSWORD: ***
+  GESTOR_USUARIO: gestor
+  GESTOR_CLAVE: ***
+  CONSULTA_USUARIO: consulta
+  CONSULTA_CLAVE: ***
+  BASE_URL: http://localhost:8090
+##[endgroup]
+Syncing repository: EthianWhor/DYAS-DevSecOps
+##[group]Getting Git version info
+Working directory is '/home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps'
+[command]/usr/bin/git version
+git version 2.43.0
+##[endgroup]
+Temporarily overriding HOME='/home/runner/actions-runner/_work/_temp/d59f3c94-38a4-4fe2-9507-f794572d17ce' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps
+[command]/usr/bin/git config --local --get remote.origin.url
+https://github.com/EthianWhor/DYAS-DevSecOps
+##[group]Removing previously created refs, to avoid conflicts
+[command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+refs/heads/main
+[command]/usr/bin/git checkout --detach
+HEAD is now at fbcd901 Fusiona el ejercicio 5: version lenta (#6)
+[command]/usr/bin/git branch --delete --force main
+Deleted branch main (was fbcd901).
+##[endgroup]
+[command]/usr/bin/git submodule status
+##[group]Cleaning the repository
+[command]/usr/bin/git clean -ffdx
+[command]/usr/bin/git reset --hard HEAD
+HEAD is now at fbcd901 Fusiona el ejercicio 5: version lenta (#6)
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/actions-runner/_work/_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path /home/runner/actions-runner/_work/_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path /home/runner/actions-runner/_work/_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fbcd9013991507aa4bf52ddd314e1f2771386fdf:refs/remotes/origin/main
+[command]/usr/bin/git branch --list --remote origin/main
+  origin/main
+[command]/usr/bin/git rev-parse refs/remotes/origin/main
+fbcd9013991507aa4bf52ddd314e1f2771386fdf
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+fbcd9013991507aa4bf52ddd314e1f2771386fdf
+##[group]Run echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+shell: /usr/bin/bash -e {0}
+env:
+  POSTGRES_DB: reservas
+  POSTGRES_USER: reservas
+  POSTGRES_PASSWORD: ***
+  GESTOR_USUARIO: gestor
+  GESTOR_CLAVE: ***
+  CONSULTA_USUARIO: consulta
+  CONSULTA_CLAVE: ***
+  BASE_URL: http://localhost:8090
+  GITHUB_TOKEN: ***
+##[endgroup]
+Login Succeeded
+##[group]Run if [[ "$PRIVADO" == "true" ]]; then
+if [[ "$PRIVADO" == "true" ]]; then
+  echo "Repositorio privado: la imagen no se firma y no se verifica (H-08 en docs/seguridad.md)." >> "$GITHUB_STEP_SUMMARY"
+  echo "referencia=$IMAGEN" >> "$GITHUB_OUTPUT"
+else
+  # Se asigna primero a una variable: si la verificación falla, el paso falla (un echo con $(...) no fallaría).
+  REFERENCIA="$(scripts/verificar-firma.sh "$IMAGEN")"
+  echo "referencia=$REFERENCIA" >> "$GITHUB_OUTPUT"
+fi
+shell: /usr/bin/bash -e {0}
+env:
+  POSTGRES_DB: reservas
+  POSTGRES_USER: reservas
+  POSTGRES_PASSWORD: ***
+  GESTOR_USUARIO: gestor
+  GESTOR_CLAVE: ***
+  CONSULTA_USUARIO: consulta
+  CONSULTA_CLAVE: ***
+  BASE_URL: http://localhost:8090
+  IMAGEN: ghcr.io/ethianwhor/dyas-devsecops:sha-fbcd901
+  PRIVADO: false
+##[endgroup]
+==> Descargando ghcr.io/ethianwhor/dyas-devsecops:sha-fbcd901 para obtener su digest
+==> Verificando la firma de ghcr.io/ethianwhor/dyas-devsecops@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26
+    identidad esperada: ^https://github\.com/EthianWhor/DYAS-DevSecOps/\.github/workflows/cd\.yml@refs/(heads/main|tags/v[0-9]+\.[0-9]+\.[0-9]+)$
+
+Verification for ghcr.io/ethianwhor/dyas-devsecops@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+==> Firma válida: ghcr.io/ethianwhor/dyas-devsecops@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26
+##[group]Run scripts/deploy.sh "ghcr.io/ethianwhor/dyas-devsecops:sha-fbcd901@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26"
+scripts/deploy.sh "ghcr.io/ethianwhor/dyas-devsecops:sha-fbcd901@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26"
+shell: /usr/bin/bash -e {0}
+env:
+  POSTGRES_DB: reservas
+  POSTGRES_USER: reservas
+  POSTGRES_PASSWORD: ***
+  GESTOR_USUARIO: gestor
+  GESTOR_CLAVE: ***
+  CONSULTA_USUARIO: consulta
+  CONSULTA_CLAVE: ***
+  BASE_URL: http://localhost:8090
+##[endgroup]
+==> Desplegando ghcr.io/ethianwhor/dyas-devsecops:sha-fbcd901@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26
+ Image ghcr.io/ethianwhor/dyas-devsecops:sha-fbcd901@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26 Pulling 
+ Image ghcr.io/ethianwhor/dyas-devsecops:sha-fbcd901@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26 Pulled 
+ Container reservas-postgres-1 Running 
+ Container reservas-app-1 Recreate 
+ Container reservas-app-1 Recreated 
+ Container reservas-postgres-1 Waiting 
+ Container reservas-postgres-1 Healthy 
+ Container reservas-app-1 Starting 
+ Container reservas-app-1 Started 
+ Container reservas-app-1 Waiting 
+ Container reservas-postgres-1 Waiting 
+ Container reservas-postgres-1 Healthy 
+ Container reservas-app-1 Healthy 
+==> ghcr.io/ethianwhor/dyas-devsecops:sha-fbcd901@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26 desplegada y saludable
+NAME                  IMAGE                                                                                                                   COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+reservas-app-1        ghcr.io/ethianwhor/dyas-devsecops:sha-fbcd901@sha256:5fd51324c28e77ac829ac1b427004a0c5803782e7c612e56e25c3d0cb56e2f26   "java -XX:MaxRAMPerc…"   app        17 seconds ago   Up 15 seconds (healthy)   0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+reservas-postgres-1   postgres:18.6-alpine                                                                                                    "docker-entrypoint.s…"   postgres   18 minutes ago   Up 18 minutes (healthy)   127.0.0.1:5433->5432/tcp
+##[group]Run scripts/smoke-test.sh "1.0.0+sha.fbcd901"
+scripts/smoke-test.sh "1.0.0+sha.fbcd901"
+shell: /usr/bin/bash -e {0}
+env:
+  POSTGRES_DB: reservas
+  POSTGRES_USER: reservas
+  POSTGRES_PASSWORD: ***
+  GESTOR_USUARIO: gestor
+  GESTOR_CLAVE: ***
+  CONSULTA_USUARIO: consulta
+  CONSULTA_CLAVE: ***
+  BASE_URL: http://localhost:8090
+##[endgroup]
+==> Prueba de humo contra http://localhost:8090
+  ok  health UP
+  ok  versión 1.0.0+sha.fbcd901
+  ok  sin credenciales responde 401
+  ok  reserva creada (6083277e-d912-44a0-8417-1f14bcf263b5)
+  ok  reserva consultada
+  ok  reserva cancelada
+==> Prueba de humo superada
+##[group]Run scripts/slo.sh
+scripts/slo.sh
+shell: /usr/bin/bash -e {0}
+env:
+  POSTGRES_DB: reservas
+  POSTGRES_USER: reservas
+  POSTGRES_PASSWORD: ***
+  GESTOR_USUARIO: gestor
+  GESTOR_CLAVE: ***
+  CONSULTA_USUARIO: consulta
+  CONSULTA_CLAVE: ***
+  BASE_URL: http://localhost:8090
+##[endgroup]
+ Container reservas-k6-run-6f85ae303ef5 Creating 
+ Container reservas-k6-run-6f85ae303ef5 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /perf/slo.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m0s max duration (incl. graceful stop):
+              * slo: 20.00 iterations/s for 30s (maxVUs: 10-50, gracefulStop: 30s)
+
+
+running (0m01.0s), 10/12 VUs, 8 complete and 0 interrupted iterations
+slo    [   3% ] 10/12 VUs  01.0s/30s  20.00 iters/s
+
+running (0m02.0s), 12/13 VUs, 25 complete and 0 interrupted iterations
+slo    [   7% ] 12/13 VUs  02.0s/30s  20.00 iters/s
+
+running (0m03.0s), 12/14 VUs, 44 complete and 0 interrupted iterations
+slo    [  10% ] 12/14 VUs  03.0s/30s  20.00 iters/s
+
+running (0m04.0s), 13/14 VUs, 63 complete and 0 interrupted iterations
+slo    [  13% ] 13/14 VUs  04.0s/30s  20.00 iters/s
+
+running (0m05.0s), 12/14 VUs, 84 complete and 0 interrupted iterations
+slo    [  17% ] 12/14 VUs  05.0s/30s  20.00 iters/s
+
+running (0m06.0s), 12/14 VUs, 104 complete and 0 interrupted iterations
+slo    [  20% ] 12/14 VUs  06.0s/30s  20.00 iters/s
+
+running (0m07.0s), 12/14 VUs, 124 complete and 0 interrupted iterations
+slo    [  23% ] 12/14 VUs  07.0s/30s  20.00 iters/s
+
+running (0m08.0s), 12/14 VUs, 144 complete and 0 interrupted iterations
+slo    [  27% ] 12/14 VUs  08.0s/30s  20.00 iters/s
+
+running (0m09.0s), 12/14 VUs, 164 complete and 0 interrupted iterations
+slo    [  30% ] 12/14 VUs  09.0s/30s  20.00 iters/s
+
+running (0m10.0s), 12/14 VUs, 184 complete and 0 interrupted iterations
+slo    [  33% ] 12/14 VUs  10.0s/30s  20.00 iters/s
+
+running (0m11.0s), 12/14 VUs, 204 complete and 0 interrupted iterations
+slo    [  37% ] 12/14 VUs  11.0s/30s  20.00 iters/s
+
+running (0m12.0s), 12/14 VUs, 224 complete and 0 interrupted iterations
+slo    [  40% ] 12/14 VUs  12.0s/30s  20.00 iters/s
+
+running (0m13.0s), 12/14 VUs, 244 complete and 0 interrupted iterations
+slo    [  43% ] 12/14 VUs  13.0s/30s  20.00 iters/s
+
+running (0m14.0s), 13/14 VUs, 263 complete and 0 interrupted iterations
+slo    [  47% ] 13/14 VUs  14.0s/30s  20.00 iters/s
+
+running (0m15.0s), 12/14 VUs, 284 complete and 0 interrupted iterations
+slo    [  50% ] 12/14 VUs  15.0s/30s  20.00 iters/s
+
+running (0m16.0s), 12/14 VUs, 304 complete and 0 interrupted iterations
+slo    [  53% ] 12/14 VUs  16.0s/30s  20.00 iters/s
+
+running (0m17.0s), 12/14 VUs, 324 complete and 0 interrupted iterations
+slo    [  57% ] 12/14 VUs  17.0s/30s  20.00 iters/s
+
+running (0m18.0s), 12/14 VUs, 344 complete and 0 interrupted iterations
+slo    [  60% ] 12/14 VUs  18.0s/30s  20.00 iters/s
+
+running (0m19.0s), 12/14 VUs, 364 complete and 0 interrupted iterations
+slo    [  63% ] 12/14 VUs  19.0s/30s  20.00 iters/s
+
+running (0m20.0s), 12/14 VUs, 384 complete and 0 interrupted iterations
+slo    [  67% ] 12/14 VUs  20.0s/30s  20.00 iters/s
+
+running (0m21.0s), 12/14 VUs, 404 complete and 0 interrupted iterations
+slo    [  70% ] 12/14 VUs  21.0s/30s  20.00 iters/s
+
+running (0m22.0s), 12/14 VUs, 424 complete and 0 interrupted iterations
+slo    [  73% ] 12/14 VUs  22.0s/30s  20.00 iters/s
+
+running (0m22.7s), 12/14 VUs, 444 complete and 0 interrupted iterations
+slo    [  77% ] 12/14 VUs  23.0s/30s  20.00 iters/s
+
+running (0m23.3s), 12/14 VUs, 464 complete and 0 interrupted iterations
+slo    [  80% ] 12/14 VUs  24.0s/30s  20.00 iters/s
+
+running (0m24.3s), 12/14 VUs, 484 complete and 0 interrupted iterations
+slo    [  83% ] 12/14 VUs  25.0s/30s  20.00 iters/s
+
+running (0m25.3s), 12/14 VUs, 504 complete and 0 interrupted iterations
+slo    [  87% ] 12/14 VUs  26.0s/30s  20.00 iters/s
+
+running (0m26.3s), 12/14 VUs, 524 complete and 0 interrupted iterations
+slo    [  90% ] 12/14 VUs  27.0s/30s  20.00 iters/s
+
+running (0m27.3s), 12/14 VUs, 544 complete and 0 interrupted iterations
+slo    [  93% ] 12/14 VUs  28.0s/30s  20.00 iters/s
+
+running (0m28.3s), 12/14 VUs, 564 complete and 0 interrupted iterations
+slo    [  97% ] 12/14 VUs  29.0s/30s  20.00 iters/s
+
+running (0m29.3s), 12/14 VUs, 584 complete and 0 interrupted iterations
+slo    [ 100% ] 12/14 VUs  30.0s/30s  20.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=612.07ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 813     27.184818/s
+    checks_succeeded...: 100.00% 813 out of 813
+    checks_failed......: 0.00%   0 out of 813
+
+    ✓ consulta responde 200
+    ✓ crear responde 201 o 409
+    ✓ cancelar responde 200
+
+    HTTP
+    http_req_duration..............: avg=440.61ms min=116.02µs med=605.92ms max=641.92ms p(90)=610.33ms p(95)=612.07ms
+      { expected_response:true }...: avg=440.61ms min=116.02µs med=605.92ms max=641.92ms p(90)=610.33ms p(95)=612.07ms
+    http_req_failed................: 0.00%  0 out of 813
+    http_reqs......................: 813    27.184818/s
+
+    EXECUTION
+    dropped_iterations.............: 4      0.133751/s
+    iteration_duration.............: avg=614.03ms min=604.42ms med=607.55ms max=693.28ms p(90)=634.1ms  p(95)=645.08ms
+    iterations.....................: 597    19.962283/s
+    vus............................: 12     min=10       max=13
+    vus_max........................: 14     min=12       max=14
+
+    NETWORK
+    data_received..................: 351 kB 12 kB/s
+    data_sent......................: 161 kB 5.4 kB/s
+
+
+
+
+running (0m29.9s), 00/14 VUs, 597 complete and 0 interrupted iterations
+slo  ✓ [ 100% ] 00/14 VUs  30s  20.00 iters/s
+time="2026-11-03T03:03:15Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+
+##[error]Process completed with exit code 99.
+##[group]Run actions/upload-artifact@v7
+with:
+  name: reporte-slo
+  path: reportes/slo.txt
+  if-no-files-found: ignore
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  POSTGRES_DB: reservas
+  POSTGRES_USER: reservas
+  POSTGRES_PASSWORD: ***
+  GESTOR_USUARIO: gestor
+  GESTOR_CLAVE: ***
+  CONSULTA_USUARIO: consulta
+  CONSULTA_CLAVE: ***
+  BASE_URL: http://localhost:8090
+##[endgroup]
+With the provided path, there will be 1 file uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: reporte-slo.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 1459
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is b8d974bd7c9e39e45c7d324968970a0122233bc9e5e56299993beeec0c72b3c2
+Finalizing artifact upload
+Artifact reporte-slo successfully finalized. Artifact ID 13200991120
+Artifact reporte-slo has been successfully uploaded! Final size is 1459 bytes. Artifact ID is 13200991120
+Artifact download URL: https://github.com/EthianWhor/DYAS-DevSecOps/actions/runs/41568945319/artifacts/13200991120
+##[group]Run scripts/rollback.sh
+scripts/rollback.sh
+shell: /usr/bin/bash -e {0}
+env:
+  POSTGRES_DB: reservas
+  POSTGRES_USER: reservas
+  POSTGRES_PASSWORD: ***
+  GESTOR_USUARIO: gestor
+  GESTOR_CLAVE: ***
+  CONSULTA_USUARIO: consulta
+  CONSULTA_CLAVE: ***
+  BASE_URL: http://localhost:8090
+##[endgroup]
+==> Reversión a ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316
+==> Desplegando ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316
+ Image ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316 Pulling 
+ Image ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316 Pulled 
+ Container reservas-postgres-1 Running 
+ Container reservas-app-1 Recreate 
+ Container reservas-app-1 Recreated 
+ Container reservas-postgres-1 Waiting 
+ Container reservas-postgres-1 Healthy 
+ Container reservas-app-1 Starting 
+ Container reservas-app-1 Started 
+ Container reservas-postgres-1 Waiting 
+ Container reservas-app-1 Waiting 
+ Container reservas-postgres-1 Healthy 
+ Container reservas-app-1 Healthy 
+==> ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316 desplegada y saludable
+NAME                  IMAGE                                                                                                                   COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+reservas-app-1        ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316   "java -XX:MaxRAMPerc…"   app        17 seconds ago   Up 14 seconds (healthy)   0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+reservas-postgres-1   postgres:18.6-alpine                                                                                                    "docker-entrypoint.s…"   postgres   19 minutes ago   Up 19 minutes (healthy)   127.0.0.1:5433->5432/tcp
+==> Prueba de humo contra http://localhost:8090
+  ok  health UP
+  ok  versión desplegada: {"app":{"version":"1.0.0+sha.fe7565d"}}
+  ok  sin credenciales responde 401
+  ok  reserva creada (433ece13-a8a5-40d5-8b64-0626e73eeb03)
+  ok  reserva consultada
+  ok  reserva cancelada
+==> Prueba de humo superada
+##[group]Run docker logout ghcr.io
+docker logout ghcr.io
+shell: /usr/bin/bash -e {0}
+env:
+  POSTGRES_DB: reservas
+  POSTGRES_USER: reservas
+  POSTGRES_PASSWORD: ***
+  GESTOR_USUARIO: gestor
+  GESTOR_CLAVE: ***
+  CONSULTA_USUARIO: consulta
+  CONSULTA_CLAVE: ***
+  BASE_URL: http://localhost:8090
+##[endgroup]
+Removing login credentials for ghcr.io
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.43.0
+Temporarily overriding HOME='/home/runner/actions-runner/_work/_temp/db86fd52-a31b-411c-aa3b-e9f7743a04a3' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+includeif.gitdir:/home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+/home/runner/actions-runner/_work/_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path \/home\/runner\/actions\-runner\/_work\/_temp\/git\-credentials\-85013bac\-55b2\-4379\-a45f\-7864545e4d44\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+/home/runner/actions-runner/_work/_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/actions-runner/_work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path \/home\/runner\/actions\-runner\/_work\/_temp\/git\-credentials\-85013bac\-55b2\-4379\-a45f\-7864545e4d44\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-85013bac\-55b2\-4379\-a45f\-7864545e4d44\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-85013bac\-55b2\-4379\-a45f\-7864545e4d44\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/actions-runner/_work/_temp/git-credentials-85013bac-55b2-4379-a45f-7864545e4d44.config'
+Evaluate and set environment url
+Evaluated environment url: http://192.168.1.71:8090
+Cleaning up orphan processes

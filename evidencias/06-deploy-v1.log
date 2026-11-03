@@ -1,0 +1,18 @@
+$ scripts/deploy.sh reservas:v1
+==> Desplegando reservas:v1
+ Container reservas-postgres-1 Running 
+ Container reservas-app-1 Recreate 
+ Container reservas-app-1 Recreated 
+ Container reservas-postgres-1 Waiting 
+ Container reservas-postgres-1 Healthy 
+ Container reservas-app-1 Starting 
+ Container reservas-app-1 Started 
+ Container reservas-app-1 Waiting 
+ Container reservas-postgres-1 Waiting 
+ Container reservas-postgres-1 Healthy 
+ Container reservas-app-1 Healthy 
+==> reservas:v1 desplegada y saludable
+NAME                  IMAGE                  COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+reservas-app-1        reservas:v1            "java -XX:MaxRAMPerc…"   app        25 seconds ago   Up 22 seconds (healthy)   0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+reservas-postgres-1   postgres:18.6-alpine   "docker-entrypoint.s…"   postgres   9 minutes ago    Up 9 minutes (healthy)    127.0.0.1:5433->5432/tcp
+código de salida: 0

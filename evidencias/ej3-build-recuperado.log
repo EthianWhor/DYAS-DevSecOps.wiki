@@ -1,0 +1,566 @@
+﻿2026-11-03T01:34:31.2234779Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261021.618
+Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+Build Date: 2026-10-21T00:45:21Z
+Worker ID: {6a9e5f02-5776-4481-b5df-390af2da59f8}
+Region: westus3
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261025.179.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-java@v6' (SHA:b843ebf9b913146b38da2eaa7aeddf76074ae1ad)
+Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: Build, pruebas, cobertura y arquitectura
+##[group]Run actions/checkout@v7
+with:
+  repository: EthianWhor/DYAS-DevSecOps
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: EthianWhor/DYAS-DevSecOps
+##[group]Getting Git version info
+Working directory is '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+[command]/usr/bin/git version
+git version 2.56.0
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/7e680a12-25c0-424f-942f-21e9fe7e45a8' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Deleting the contents of '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/
+[command]/usr/bin/git remote add origin https://github.com/EthianWhor/DYAS-DevSecOps
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path /home/runner/work/_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +606564f7d5d82b45b28fb62e6a8271f23240deac:refs/remotes/pull/4/merge
+From https://github.com/EthianWhor/DYAS-DevSecOps
+ * [new ref]         606564f7d5d82b45b28fb62e6a8271f23240deac -> pull/4/merge
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force refs/remotes/pull/4/merge
+Note: switching to 'refs/remotes/pull/4/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 606564f Merge 96839dd4d31a1d201943dc9a46935b3199782428 into 09df4be5012225ea6e82c0a0dcc70aa0103b0b90
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+606564f7d5d82b45b28fb62e6a8271f23240deac
+##[group]Run actions/setup-java@v6
+with:
+  distribution: temurin
+  java-version: 21
+  cache: maven
+  java-package: jdk
+  check-latest: false
+  force-download: false
+  set-default: true
+  server-id: github
+  mvn-repositories-include-central: true
+  mvn-repositories-prioritize-central: true
+  overwrite-settings: true
+  cache-read-only: false
+  job-status: success
+  token: ***
+  show-download-progress: false
+  problem-matcher: true
+##[endgroup]
+##[group]Installed distributions
+Resolved Java 21.0.13+9 from tool-cache
+Setting Java 21.0.13+9 as the default
+
+Java configuration:
+  Distribution: temurin
+  Version: 21.0.13+9
+  Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+
+##[endgroup]
+Creating settings.xml with server-id: github
+Creating toolchains.xml for JDK version 21 from temurin
+Writing to /home/runner/.m2/settings.xml
+Writing to /home/runner/.m2/toolchains.xml
+Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+Cache hit for: setup-java-Linux-x64-maven-c01f26f123c84890433d4e63e8dc245baaf9b2e2ef7a41e35bc44b713b224ca9
+Received 54525952 of 134628569 (40.5%), 51.9 MBs/sec
+Received 134628569 of 134628569 (100.0%), 83.8 MBs/sec
+Cache Size: ~128 MB (134628569 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/40a66f09-8647-4380-809a-d59a4ef863a4/cache.tzst -P -C /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: setup-java-Linux-x64-maven-c01f26f123c84890433d4e63e8dc245baaf9b2e2ef7a41e35bc44b713b224ca9
+##[group]Run mvn -B -ntp compile
+mvn -B -ntp compile
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< edu.unisabana.dyas:reservas-salas >------------------
+[INFO] Building Taller DevSecOps - Reservas de salas de estudio 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (preparar-agente) @ reservas-salas ---
+[INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ reservas-salas ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ reservas-salas ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 20 source files with javac [debug parameters release 21] to target/classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.772 s
+[INFO] Finished at: 2026-11-03T01:34:42Z
+[INFO] ------------------------------------------------------------------------
+##[group]Run mvn -B -ntp test -Dtest=ArquitecturaTest -Dsurefire.failIfNoSpecifiedTests=false
+mvn -B -ntp test -Dtest=ArquitecturaTest -Dsurefire.failIfNoSpecifiedTests=false
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< edu.unisabana.dyas:reservas-salas >------------------
+[INFO] Building Taller DevSecOps - Reservas de salas de estudio 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (preparar-agente) @ reservas-salas ---
+[INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ reservas-salas ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ reservas-salas ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ reservas-salas ---
+[INFO] skip non existing resourceDirectory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ reservas-salas ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ reservas-salas ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.unisabana.dyas.reservas.ArquitecturaTest
+01:34:50.446 [main] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.13
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.452 s -- in edu.unisabana.dyas.reservas.ArquitecturaTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.930 s
+[INFO] Finished at: 2026-11-03T01:34:52Z
+[INFO] ------------------------------------------------------------------------
+##[group]Run mvn -B -ntp verify
+mvn -B -ntp verify
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< edu.unisabana.dyas:reservas-salas >------------------
+[INFO] Building Taller DevSecOps - Reservas de salas de estudio 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (preparar-agente) @ reservas-salas ---
+[INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ reservas-salas ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ reservas-salas ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ reservas-salas ---
+[INFO] skip non existing resourceDirectory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ reservas-salas ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ reservas-salas ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.unisabana.dyas.reservas.aplicacion.ServicioReservasTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.351 s -- in edu.unisabana.dyas.reservas.aplicacion.ServicioReservasTest
+[INFO] Running edu.unisabana.dyas.reservas.adaptadores.ReservaControllerTest
+01:34:57.996 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.unisabana.dyas.reservas.adaptadores.ReservaControllerTest]: ReservaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:34:58.270 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.unisabana.dyas.reservas.ReservasApplication for test class edu.unisabana.dyas.reservas.adaptadores.ReservaControllerTest
+01:34:58.274 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.unisabana.dyas.reservas.adaptadores.ReservaControllerTest]: ReservaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:34:58.294 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.unisabana.dyas.reservas.ReservasApplication for test class edu.unisabana.dyas.reservas.adaptadores.ReservaControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-03T01:34:59.230Z  INFO 2637 --- [reservas] [           main] e.u.d.r.a.ReservaControllerTest          : Starting ReservaControllerTest using Java 21.0.13 with PID 2637 (started by runner in /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps)
+2026-11-03T01:34:59.233Z  INFO 2637 --- [reservas] [           main] e.u.d.r.a.ReservaControllerTest          : No active profile set, falling back to 1 default profile: "default"
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/runner/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.11/byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-11-03T01:35:02.431Z  INFO 2637 --- [reservas] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarios
+2026-11-03T01:35:03.279Z  INFO 2637 --- [reservas] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-03T01:35:03.279Z  INFO 2637 --- [reservas] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-03T01:35:03.282Z  INFO 2637 --- [reservas] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-11-03T01:35:03.389Z  INFO 2637 --- [reservas] [           main] e.u.d.r.a.ReservaControllerTest          : Started ReservaControllerTest in 4.913 seconds (process running for 7.534)
+2026-11-03T01:35:04.249Z  INFO 2637 --- [reservas] [           main] auditoria                                : accion=crear reserva=f98e2d9d-0f7c-46a9-9c96-031bf723ff10 usuario=gestor
+2026-11-03T01:35:04.284Z  INFO 2637 --- [reservas] [           main] auditoria                                : accion=cancelar reserva=89cd56a7-9f03-4cc5-a7f5-dba292272f14 usuario=gestor
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.699 s -- in edu.unisabana.dyas.reservas.adaptadores.ReservaControllerTest
+[INFO] Running edu.unisabana.dyas.reservas.dominio.ReservaTest
+[INFO] Running edu.unisabana.dyas.reservas.dominio.ReservaTest$Cruces
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in edu.unisabana.dyas.reservas.dominio.ReservaTest$Cruces
+[INFO] Running edu.unisabana.dyas.reservas.dominio.ReservaTest$Cancelacion
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in edu.unisabana.dyas.reservas.dominio.ReservaTest$Cancelacion
+[INFO] Running edu.unisabana.dyas.reservas.dominio.ReservaTest$Creacion
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.092 s -- in edu.unisabana.dyas.reservas.dominio.ReservaTest$Creacion
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.231 s -- in edu.unisabana.dyas.reservas.dominio.ReservaTest
+[INFO] Running edu.unisabana.dyas.reservas.ArquitecturaTest
+2026-11-03T01:35:04.657Z  INFO 2637 --- [reservas] [           main] com.tngtech.archunit.core.PluginLoader   : Detected Java version 21.0.13
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.888 s -- in edu.unisabana.dyas.reservas.ArquitecturaTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ reservas-salas ---
+[INFO] Building jar: /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/reservas.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.1:repackage (repackage) @ reservas-salas ---
+[INFO] Replacing main artifact /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/reservas.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/reservas.jar.original
+[INFO] 
+[INFO] --- failsafe:3.5.6:integration-test (default) @ reservas-salas ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.unisabana.dyas.reservas.ReservasApiIT
+01:35:10.078 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.unisabana.dyas.reservas.ReservasApiIT]: ReservasApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:35:10.206 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+01:35:10.210 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+01:35:10.248 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+01:35:11.610 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+01:35:11.618 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+01:35:11.642 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.4.2
+  API Version: 1.54
+  Operating System: Ubuntu 26.04.1 LTS
+  Total Memory: 15982 MB
+01:35:11.812 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling docker image: testcontainers/ryuk:0.14.0. Please be patient; this may take some time but only needs to be done once.
+01:35:12.616 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Starting to pull image
+01:35:12.646 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+01:35:12.976 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  1 pending,  1 downloaded,  0 extracted, (0 bytes/? MB)
+01:35:13.045 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  2 downloaded,  0 extracted, (0 bytes/0 bytes)
+01:35:13.046 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  2 downloaded,  1 extracted, (0 bytes/0 bytes)
+01:35:13.048 [docker-java-stream-379213951] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  2 downloaded,  2 extracted, (0 bytes/0 bytes)
+01:35:13.049 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Image testcontainers/ryuk:0.14.0 pull took PT1.236642811S
+01:35:13.115 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+01:35:13.266 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 1816ccd174fe6bc2f211af047b5c3585209ba9e55c269cf6932a6cc36be809d0
+01:35:14.148 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT1.033040909S
+01:35:14.154 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+01:35:14.154 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+01:35:14.155 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+01:35:14.159 [main] INFO tc.postgres:18.6-alpine -- Pulling docker image: postgres:18.6-alpine. Please be patient; this may take some time but only needs to be done once.
+01:35:14.809 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Starting to pull image
+01:35:14.810 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+01:35:15.266 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  8 pending,  1 downloaded,  0 extracted, (4 MB/? MB)
+01:35:15.267 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  7 pending,  2 downloaded,  0 extracted, (4 MB/? MB)
+01:35:15.269 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  6 pending,  3 downloaded,  0 extracted, (25 MB/? MB)
+01:35:15.270 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  5 pending,  4 downloaded,  0 extracted, (25 MB/? MB)
+01:35:15.272 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  4 pending,  5 downloaded,  0 extracted, (25 MB/? MB)
+01:35:15.272 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  3 pending,  6 downloaded,  0 extracted, (25 MB/? MB)
+01:35:15.273 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  2 pending,  7 downloaded,  0 extracted, (25 MB/? MB)
+01:35:15.273 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  1 pending,  8 downloaded,  0 extracted, (25 MB/? MB)
+01:35:15.467 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  1 pending,  9 downloaded,  0 extracted, (51 MB/? MB)
+01:35:15.470 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  1 pending,  9 downloaded,  1 extracted, (73 MB/? MB)
+01:35:15.491 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  1 pending,  9 downloaded,  2 extracted, (73 MB/? MB)
+01:35:15.566 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  1 pending, 10 downloaded,  2 extracted, (96 MB/? MB)
+01:35:15.573 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  1 pending, 10 downloaded,  3 extracted, (96 MB/? MB)
+01:35:15.576 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  1 pending, 10 downloaded,  4 extracted, (96 MB/? MB)
+01:35:15.668 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  0 pending, 11 downloaded,  4 extracted, (96 MB/109 MB)
+01:35:17.166 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  0 pending, 11 downloaded,  5 extracted, (96 MB/109 MB)
+01:35:17.170 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  0 pending, 11 downloaded,  6 extracted, (96 MB/109 MB)
+01:35:17.171 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  0 pending, 11 downloaded,  7 extracted, (96 MB/109 MB)
+01:35:17.172 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  0 pending, 11 downloaded,  8 extracted, (96 MB/109 MB)
+01:35:17.174 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pulling image layers:  0 pending, 11 downloaded,  9 extracted, (96 MB/109 MB)
+01:35:17.183 [docker-java-stream-390722894] INFO tc.postgres:18.6-alpine -- Pull complete. 11 layers, pulled in 2s (downloaded 96 MB at 48 MB/s)
+01:35:17.183 [main] INFO tc.postgres:18.6-alpine -- Image postgres:18.6-alpine pull took PT3.024679012S
+01:35:17.345 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.unisabana.dyas.reservas.ReservasApplication for test class edu.unisabana.dyas.reservas.ReservasApiIT
+01:35:17.447 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.unisabana.dyas.reservas.ReservasApiIT]: ReservasApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:35:17.456 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.unisabana.dyas.reservas.ReservasApplication for test class edu.unisabana.dyas.reservas.ReservasApiIT
+01:35:17.493 [main] INFO tc.postgres:18.6-alpine -- Creating container for image: postgres:18.6-alpine
+01:35:18.024 [main] INFO tc.postgres:18.6-alpine -- Container postgres:18.6-alpine is starting: 17b647a3c5b1c3cc8c2da2233ea3e5a0c1ce2d039e5dbeee6d5510a557519121
+01:35:19.287 [main] INFO tc.postgres:18.6-alpine -- Container postgres:18.6-alpine started in PT1.794466489S
+01:35:19.288 [main] INFO tc.postgres:18.6-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:32769/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-03T01:35:19.755Z  INFO 2706 --- [reservas] [           main] e.unisabana.dyas.reservas.ReservasApiIT  : Starting ReservasApiIT using Java 21.0.13 with PID 2706 (started by runner in /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps)
+2026-11-03T01:35:19.758Z  INFO 2706 --- [reservas] [           main] e.unisabana.dyas.reservas.ReservasApiIT  : No active profile set, falling back to 1 default profile: "default"
+2026-11-03T01:35:21.062Z  INFO 2706 --- [reservas] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-03T01:35:21.137Z  INFO 2706 --- [reservas] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 63 ms. Found 1 JPA repository interface.
+2026-11-03T01:35:21.948Z  INFO 2706 --- [reservas] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-03T01:35:22.265Z  INFO 2706 --- [reservas] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4615e23d
+2026-11-03T01:35:22.268Z  INFO 2706 --- [reservas] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-03T01:35:22.464Z  INFO 2706 --- [reservas] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-03T01:35:22.567Z  INFO 2706 --- [reservas] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-03T01:35:23.197Z  INFO 2706 --- [reservas] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-03T01:35:23.377Z  INFO 2706 --- [reservas] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32769/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-03T01:35:24.786Z  INFO 2706 --- [reservas] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-03T01:35:24.851Z  INFO 2706 --- [reservas] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-03T01:35:24.976Z  INFO 2706 --- [reservas] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-03T01:35:25.531Z  INFO 2706 --- [reservas] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarios
+2026-11-03T01:35:26.622Z  INFO 2706 --- [reservas] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-03T01:35:26.623Z  INFO 2706 --- [reservas] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-03T01:35:26.642Z  INFO 2706 --- [reservas] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-03T01:35:26.671Z  INFO 2706 --- [reservas] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 48 ms
+2026-11-03T01:35:26.854Z  INFO 2706 --- [reservas] [           main] e.unisabana.dyas.reservas.ReservasApiIT  : Started ReservasApiIT in 7.484 seconds (process running for 18.447)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/runner/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.11/byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-03T01:35:28.381Z  INFO 2706 --- [reservas] [           main] auditoria                                : accion=crear reserva=77b61343-8716-497a-b86a-dcb427cb0283 usuario=gestor
+2026-11-03T01:35:28.608Z  INFO 2706 --- [reservas] [           main] auditoria                                : accion=crear reserva=ce9988ea-297d-4025-935e-2edd6f4d814d usuario=gestor
+2026-11-03T01:35:28.629Z  INFO 2706 --- [reservas] [           main] auditoria                                : accion=cancelar reserva=ce9988ea-297d-4025-935e-2edd6f4d814d usuario=gestor
+2026-11-03T01:35:28.645Z  INFO 2706 --- [reservas] [           main] auditoria                                : accion=crear reserva=a919ba14-12ef-4fcb-b075-8637774f9af8 usuario=gestor
+2026-11-03T01:35:28.670Z  INFO 2706 --- [reservas] [           main] auditoria                                : accion=crear reserva=43faf371-42c5-4782-8d12-b3f7c7975044 usuario=gestor
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.15 s -- in edu.unisabana.dyas.reservas.ReservasApiIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.5.6:verify (default) @ reservas-salas ---
+[INFO] 
+[INFO] --- jacoco:0.8.15:report (reporte) @ reservas-salas ---
+[INFO] Loading execution data file /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/jacoco.exec
+[INFO] Analyzed bundle 'Taller DevSecOps - Reservas de salas de estudio' with 17 classes
+[INFO] 
+[INFO] --- jacoco:0.8.15:check (umbral-dominio) @ reservas-salas ---
+[INFO] Loading execution data file /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target/jacoco.exec
+[INFO] Analyzed bundle 'reservas-salas' with 6 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  35.536 s
+[INFO] Finished at: 2026-11-03T01:35:29Z
+[INFO] ------------------------------------------------------------------------
+##[group]Run if [ -f target/site/jacoco/jacoco.csv ]; then
+if [ -f target/site/jacoco/jacoco.csv ]; then
+  awk -F, 'NR>1 && $2 ~ /dominio/ {f+=$8; c+=$9} END {if (f+c > 0) printf "### Cobertura de líneas del dominio: %.1f %%\n", 100*c/(f+c)}' \
+    target/site/jacoco/jacoco.csv >> "$GITHUB_STEP_SUMMARY"
+fi
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+##[group]Run actions/upload-artifact@v7
+with:
+  name: reportes-pruebas
+  path: target/surefire-reports/
+target/failsafe-reports/
+target/site/jacoco/
+
+  if-no-files-found: ignore
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+Multiple search paths detected. Calculating the least common ancestor of all paths
+The least common ancestor is /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/target. This will be the root directory of the artifact
+With the provided path, there will be 83 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: reportes-pruebas.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 329761
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is 8c3cdb8ef087ac12a73d499dcc8ecc0b96386a07123464d8f3d13a4a6bcf67a1
+Finalizing artifact upload
+Artifact reportes-pruebas successfully finalized. Artifact ID 13195903851
+Artifact reportes-pruebas has been successfully uploaded! Final size is 329761 bytes. Artifact ID is 13195903851
+Artifact download URL: https://github.com/EthianWhor/DYAS-DevSecOps/actions/runs/41560603284/artifacts/13195903851
+Post job cleanup.
+Cache hit occurred on the primary key setup-java-Linux-x64-maven-c01f26f123c84890433d4e63e8dc245baaf9b2e2ef7a41e35bc44b713b224ca9, not saving cache.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.0
+Temporarily overriding HOME='/home/runner/work/_temp/4da6944c-8f27-4905-92aa-b323704c2a26' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+/home/runner/work/_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5bc3eaa6\-a5fc\-4850\-bf1d\-b2dc9945c84c\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5bc3eaa6\-a5fc\-4850\-bf1d\-b2dc9945c84c\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5bc3eaa6\-a5fc\-4850\-bf1d\-b2dc9945c84c\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5bc3eaa6\-a5fc\-4850\-bf1d\-b2dc9945c84c\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-5bc3eaa6-a5fc-4850-bf1d-b2dc9945c84c.config'
+Cleaning up orphan processes

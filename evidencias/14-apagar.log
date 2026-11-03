@@ -1,0 +1,25 @@
+$ docker compose down -v
+ Container reservas-app-1 Stopping 
+ Container reservas-app-1 Stopped 
+ Container reservas-app-1 Removing 
+ Container reservas-app-1 Removed 
+ Container reservas-postgres-1 Stopping 
+ Container reservas-postgres-1 Stopped 
+ Container reservas-postgres-1 Removing 
+ Container reservas-postgres-1 Removed 
+ Volume reservas_datos-postgres Removing 
+ Network reservas_default Removing 
+ Volume reservas_datos-postgres Removed 
+ Network reservas_default Removed 
+$ docker image rm reservas:local reservas:v1 reservas:v2 reservas:lento
+Untagged: reservas:local
+Deleted: sha256:4d6e056ac35f6c86ff7016b13c88b418e892d1e7340931f213b0f2c0291b8e56
+Untagged: reservas:v1
+Deleted: sha256:7539bee663669a6ff588e5e7158a17b2f97038221be1240f5a8d41d0a934e30a
+Untagged: reservas:v2
+Deleted: sha256:e04663c9e97e28176490d9bec4d6855c1cabf152f9903fda96a2c48c68c0a471
+Untagged: reservas:lento
+Deleted: sha256:6a67b2a5cd7938d1266e77d666413517411693a1f788228b7e91ae21a93a2f28
+$ rm -rf ~/.reservas-despliegue
+$ docker volume rm trivy-cache
+trivy-cache

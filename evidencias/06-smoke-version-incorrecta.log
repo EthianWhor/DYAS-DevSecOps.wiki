@@ -1,0 +1,5 @@
+$ scripts/smoke-test.sh 9.9.9
+==> Prueba de humo contra http://localhost:8090
+  ok  health UP
+PRUEBA DE HUMO FALLIDA: se esperaba la versión 9.9.9 y responde {"app":{"version":"1.0.0-v1"}}
+código de salida: 1

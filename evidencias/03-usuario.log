@@ -1,0 +1,3 @@
+$ docker compose exec -T app id
+uid=10001(reservas) gid=10001(reservas) groups=10001(reservas)
+código de salida: 0

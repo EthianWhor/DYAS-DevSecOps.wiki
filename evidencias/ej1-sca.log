@@ -1,0 +1,287 @@
+﻿2026-11-03T01:30:11.5776096Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261021.618
+Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+Build Date: 2026-10-21T00:45:21Z
+Worker ID: {f8feb850-4e5a-4d9a-9496-e84beab5e710}
+Region: westus2
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261025.179.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-java@v6' (SHA:b843ebf9b913146b38da2eaa7aeddf76074ae1ad)
+Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: SCA (dependencias con Trivy)
+##[group]Run actions/checkout@v7
+with:
+  repository: EthianWhor/DYAS-DevSecOps
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: EthianWhor/DYAS-DevSecOps
+##[group]Getting Git version info
+Working directory is '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+[command]/usr/bin/git version
+git version 2.56.0
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/b89185ef-21a8-439f-a595-75ea4c7b02ac' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Deleting the contents of '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/
+[command]/usr/bin/git remote add origin https://github.com/EthianWhor/DYAS-DevSecOps
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path /home/runner/work/_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +963b403b99f62a122f43787fb04c5718c6cfc9c4:refs/remotes/pull/2/merge
+From https://github.com/EthianWhor/DYAS-DevSecOps
+ * [new ref]         963b403b99f62a122f43787fb04c5718c6cfc9c4 -> pull/2/merge
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+Note: switching to 'refs/remotes/pull/2/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 963b403 Merge 6ccbcbcbac8ddb11930e1a22b90284733a6a1f6f into 09df4be5012225ea6e82c0a0dcc70aa0103b0b90
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+963b403b99f62a122f43787fb04c5718c6cfc9c4
+##[group]Run actions/setup-java@v6
+with:
+  distribution: temurin
+  java-version: 21
+  cache: maven
+  java-package: jdk
+  check-latest: false
+  force-download: false
+  set-default: true
+  server-id: github
+  mvn-repositories-include-central: true
+  mvn-repositories-prioritize-central: true
+  overwrite-settings: true
+  cache-read-only: false
+  job-status: success
+  token: ***
+  show-download-progress: false
+  problem-matcher: true
+##[endgroup]
+##[group]Installed distributions
+Resolved Java 21.0.13+9 from tool-cache
+Setting Java 21.0.13+9 as the default
+
+Java configuration:
+  Distribution: temurin
+  Version: 21.0.13+9
+  Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+
+##[endgroup]
+Creating settings.xml with server-id: github
+Creating toolchains.xml for JDK version 21 from temurin
+Writing to /home/runner/.m2/settings.xml
+Writing to /home/runner/.m2/toolchains.xml
+Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+maven cache is not found
+##[group]Run scripts/sca.sh
+scripts/sca.sh
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+==> Descargando las dependencias a la caché local de Maven
+==> Reporte completo: reportes/trivy-dependencias.json
+Unable to find image 'aquasec/trivy:0.76.0' locally
+0.76.0: Pulling from aquasec/trivy
+404cb589430b: Pulling fs layer
+28e25cc2c5e5: Pulling fs layer
+2f5cf6d3a5d1: Pulling fs layer
+28e25cc2c5e5: Download complete
+404cb589430b: Download complete
+44136fa355b3: Already exists
+2f5cf6d3a5d1: Download complete
+7d26bae1715b: Download complete
+41bf5caf73d2: Download complete
+404cb589430b: Pull complete
+28e25cc2c5e5: Pull complete
+2f5cf6d3a5d1: Pull complete
+Digest: sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222
+Status: Downloaded newer image for aquasec/trivy:0.76.0
+==> Quality gate: HIGH o CRITICAL con corrección disponible
+2026-11-03T01:30:55Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-03T01:30:56Z	INFO	Number of language-specific files	num=1
+2026-11-03T01:30:56Z	INFO	[pom] Detecting vulnerabilities...
+
+Report Summary
+
+📣 Notices:
+  - Version 0.76.1 of Trivy is now available, current version is 0.76.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+
+┌─────────┬──────┬─────────────────┐
+│ Target  │ Type │ Vulnerabilities │
+├─────────┼──────┼─────────────────┤
+│ pom.xml │ pom  │        1        │
+└─────────┴──────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+pom.xml (pom)
+=============
+Total: 1 (HIGH: 0, CRITICAL: 1)
+
+┌─────────────────────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────┐
+│             Library             │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                      Title                      │
+├─────────────────────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────┤
+│ org.apache.commons:commons-text │ CVE-2022-42889 │ CRITICAL │ fixed  │ 1.9               │ 1.10.0        │ apache-commons-text: variable interpolation RCE │
+│                                 │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2022-42889      │
+└─────────────────────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────┘
+##[error]Process completed with exit code 1.
+##[group]Run actions/upload-artifact@v7
+with:
+  name: reporte-sca
+  path: reportes/trivy-dependencias.json
+  if-no-files-found: ignore
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+With the provided path, there will be 1 file uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: reporte-sca.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 8143
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is d00e38868c6d0da8de15cae311badbf526e29a9610188f7cb1b9f8d60f76b2f5
+Finalizing artifact upload
+Artifact reporte-sca successfully finalized. Artifact ID 13197041650
+Artifact reporte-sca has been successfully uploaded! Final size is 8143 bytes. Artifact ID is 13197041650
+Artifact download URL: https://github.com/EthianWhor/DYAS-DevSecOps/actions/runs/41560100415/artifacts/13197041650
+Post job cleanup.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.0
+Temporarily overriding HOME='/home/runner/work/_temp/a47f341f-9623-4754-9596-84be8f58380d' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+/home/runner/work/_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a9adc4ea\-c263\-4a47\-b6cb\-d697148132a2\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a9adc4ea\-c263\-4a47\-b6cb\-d697148132a2\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a9adc4ea\-c263\-4a47\-b6cb\-d697148132a2\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a9adc4ea\-c263\-4a47\-b6cb\-d697148132a2\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-a9adc4ea-c263-4a47-b6cb-d697148132a2.config'
+Cleaning up orphan processes

@@ -1,0 +1,5 @@
+$ scripts/sbom.sh reservas:local
+==> Generando el SBOM de reservas:local (CycloneDX)
+==> SBOM en reportes/sbom-imagen.cdx.json: 223 componentes (85 librerías Java, 136 paquetes del sistema operativo)
+código de salida: 0
+"purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.26

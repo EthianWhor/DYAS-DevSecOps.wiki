@@ -1,0 +1,10 @@
+$ scripts/smoke-test.sh 1.0.0-v2
+==> Prueba de humo contra http://localhost:8090
+  ok  health UP
+  ok  versión 1.0.0-v2
+  ok  sin credenciales responde 401
+  ok  reserva creada (59b99fc3-c219-4a1a-a100-6d40e7db5388)
+  ok  reserva consultada
+  ok  reserva cancelada
+==> Prueba de humo superada
+código de salida: 0

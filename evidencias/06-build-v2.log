@@ -1,0 +1,77 @@
+$ docker build --build-arg VERSION=1.0.0-v2 -t reservas:v2 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.57kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-21-noble
+#3 DONE 0.5s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble
+#2 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 311B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#6 resolve docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#6 ...
+
+#7 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#7 resolve docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 0.1s done
+#7 DONE 0.1s
+
+#6 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#6 resolve docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 4.32kB 0.0s done
+#5 DONE 0.1s
+
+#8 [stage-1 2/4] RUN groupadd --system --gid 10001 reservas  && useradd --system --uid 10001 --gid reservas --no-create-home --shell /usr/sbin/nologin reservas
+#8 CACHED
+
+#9 [build 5/6] COPY src ./src
+#9 CACHED
+
+#10 [build 6/6] RUN mvn -B -q -ntp package -DskipTests
+#10 CACHED
+
+#11 [build 4/6] RUN mvn -B -q -ntp dependency:go-offline
+#11 CACHED
+
+#12 [stage-1 3/4] WORKDIR /app
+#12 CACHED
+
+#13 [build 2/6] WORKDIR /app
+#13 CACHED
+
+#14 [build 3/6] COPY pom.xml .
+#14 CACHED
+
+#15 [stage-1 4/4] COPY --from=build /app/target/reservas.jar app.jar
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:24ecd9bf4fbfe7c8d86d65649528557f0bf8fbd988bf4054785d29d56dc36e03 0.1s done
+#16 exporting config sha256:d812d0cebb479ca6d897dee25365ca4f2aed5ffc5b563e439a852837dac50cf8 0.1s done
+#16 exporting attestation manifest sha256:7a08f8d8b4a94c8f9ad0dc0505628e5cb475624aa35029757d8c75d01aa0dd48
+#16 exporting attestation manifest sha256:7a08f8d8b4a94c8f9ad0dc0505628e5cb475624aa35029757d8c75d01aa0dd48 0.2s done
+#16 exporting manifest list sha256:e04663c9e97e28176490d9bec4d6855c1cabf152f9903fda96a2c48c68c0a471
+#16 exporting manifest list sha256:e04663c9e97e28176490d9bec4d6855c1cabf152f9903fda96a2c48c68c0a471 0.2s done
+#16 naming to docker.io/library/reservas:v2
+#16 naming to docker.io/library/reservas:v2 0.1s done
+#16 unpacking to docker.io/library/reservas:v2
+#16 unpacking to docker.io/library/reservas:v2 0.0s done
+#16 DONE 0.8s
+código de salida: 0

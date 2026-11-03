@@ -1,0 +1,243 @@
+$ docker compose up -d --build
+ Image reservas:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 581B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 30B 0.0s
+#2 transferring dockerfile: 1.57kB 0.0s done
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble
+#3 ...
+
+#4 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [auth] library/maven:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-21-noble
+#6 DONE 2.8s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble
+#3 DONE 2.8s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 311B done
+#7 DONE 0.1s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 resolve docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 0.1s done
+#8 ...
+
+#9 [internal] load build context
+#9 transferring context: 69.56kB 0.0s done
+#9 DONE 0.2s
+
+#10 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#10 resolve docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13 0.1s done
+#10 DONE 0.6s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 DONE 0.9s
+
+#10 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#10 sha256:eb378d10a5e113f51ec9e0ac004a0fb7c26fa6608ca1b186510b42f2f8b551e0 2.46kB / 2.46kB 0.2s done
+#10 sha256:0cd29446e044422c73b427bd05b754e54704f32085bb1b809ccdfc1fda5580e2 159B / 159B 0.2s done
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 0B / 53.10MB 0.2s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 0B / 16.97MB 0.2s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 1.05MB / 16.97MB 2.1s
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 3.15MB / 53.10MB 2.3s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 2.10MB / 16.97MB 3.1s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 3.15MB / 16.97MB 4.3s
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 6.29MB / 53.10MB 4.8s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 4.19MB / 16.97MB 5.4s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 5.24MB / 16.97MB 6.4s
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 9.44MB / 53.10MB 7.3s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 6.29MB / 16.97MB 7.5s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 7.34MB / 16.97MB 8.5s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 8.39MB / 16.97MB 9.9s
+#10 ...
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 sha256:405aa165b3ac61a5d93c2398a95cdd881401cceda86849dde23f6293310b70c0 154B / 154B 0.4s done
+#8 sha256:a466b9e11010eac13b4d1ac50894b683c5fbc95be50dc4dedcdec9c979f98f96 851B / 851B 0.5s done
+#8 sha256:1bf7f7b7d02f74fa2a38d4325c84dcaf0e91faae8e30f221d86c841b0c4f6647 9.36MB / 9.36MB 5.6s done
+#8 sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 13.63MB / 24.96MB 9.1s
+#8 sha256:49cf9009e0af3adc96baebc58dcde451a6858961e0c027ba7f7ba3075e7240ba 2.46kB / 2.46kB 0.3s done
+#8 sha256:f1408710f65cf2f33054c8d5b33ab1f5684c9ffcfc81bc01e550faec04fa9d0b 157B / 157B 0.2s done
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 3.15MB / 158.12MB 3.2s
+#8 sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 15.73MB / 24.96MB 10.0s
+#8 ...
+
+#10 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 12.58MB / 53.10MB 11.5s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 9.44MB / 16.97MB 11.4s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 10.49MB / 16.97MB 12.0s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 11.53MB / 16.97MB 13.6s
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 15.73MB / 53.10MB 15.1s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 12.58MB / 16.97MB 15.6s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 13.63MB / 16.97MB 17.1s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 14.68MB / 16.97MB 18.6s
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 18.87MB / 53.10MB 19.4s
+#10 ...
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 24.96MB / 24.96MB 14.8s done
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 17.83MB / 158.12MB 13.2s
+#8 sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1 12.58MB / 22.95MB 4.4s
+#8 ...
+
+#10 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 15.73MB / 16.97MB 20.2s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 16.78MB / 16.97MB 22.3s
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 22.02MB / 53.10MB 22.5s
+#10 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 16.97MB / 16.97MB 22.8s done
+#10 extracting sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 25.17MB / 53.10MB 24.8s
+#10 extracting sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 2.4s done
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 28.31MB / 53.10MB 26.8s
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 31.46MB / 53.10MB 28.6s
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 34.60MB / 53.10MB 30.0s
+#10 ...
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 28.31MB / 158.12MB 23.6s
+#8 sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1 22.95MB / 22.95MB 7.0s done
+#8 extracting sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1 2.8s done
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 36.70MB / 158.12MB 27.3s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 45.09MB / 158.12MB 30.0s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 53.48MB / 158.12MB 32.2s
+#8 ...
+
+#10 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#10 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 53.10MB / 53.10MB 38.2s done
+#10 extracting sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515
+#10 ...
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 61.87MB / 158.12MB 33.9s
+#8 ...
+
+#10 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#10 extracting sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 2.8s done
+#10 extracting sha256:0cd29446e044422c73b427bd05b754e54704f32085bb1b809ccdfc1fda5580e2 0.1s done
+#10 DONE 41.6s
+
+#10 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#10 extracting sha256:eb378d10a5e113f51ec9e0ac004a0fb7c26fa6608ca1b186510b42f2f8b551e0 0.0s done
+#10 DONE 41.7s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 70.25MB / 158.12MB 35.5s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 78.64MB / 158.12MB 37.0s
+#8 ...
+
+#11 [stage-1 2/4] RUN groupadd --system --gid 10001 reservas  && useradd --system --uid 10001 --gid reservas --no-create-home --shell /usr/sbin/nologin reservas
+#11 1.201 useradd warning: reservas's uid 10001 is greater than SYS_UID_MAX 999
+#11 DONE 3.4s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 ...
+
+#12 [stage-1 3/4] WORKDIR /app
+#12 DONE 0.3s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 87.03MB / 158.12MB 38.5s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 95.42MB / 158.12MB 40.2s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 103.81MB / 158.12MB 41.8s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 112.20MB / 158.12MB 43.6s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 120.59MB / 158.12MB 45.1s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 128.97MB / 158.12MB 46.9s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 137.36MB / 158.12MB 48.2s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 145.75MB / 158.12MB 49.7s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 154.14MB / 158.12MB 51.6s
+#8 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 158.12MB / 158.12MB 53.6s done
+#8 DONE 61.2s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 extracting sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318
+#8 extracting sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 6.8s done
+#8 DONE 67.9s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 extracting sha256:f1408710f65cf2f33054c8d5b33ab1f5684c9ffcfc81bc01e550faec04fa9d0b 0.1s done
+#8 extracting sha256:49cf9009e0af3adc96baebc58dcde451a6858961e0c027ba7f7ba3075e7240ba 0.1s done
+#8 DONE 68.1s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 extracting sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd
+#8 extracting sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 3.6s done
+#8 DONE 71.7s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 extracting sha256:1bf7f7b7d02f74fa2a38d4325c84dcaf0e91faae8e30f221d86c841b0c4f6647
+#8 extracting sha256:1bf7f7b7d02f74fa2a38d4325c84dcaf0e91faae8e30f221d86c841b0c4f6647 0.9s done
+#8 DONE 72.5s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 extracting sha256:a466b9e11010eac13b4d1ac50894b683c5fbc95be50dc4dedcdec9c979f98f96
+#8 extracting sha256:a466b9e11010eac13b4d1ac50894b683c5fbc95be50dc4dedcdec9c979f98f96 1.0s done
+#8 DONE 73.5s
+
+#8 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#8 extracting sha256:405aa165b3ac61a5d93c2398a95cdd881401cceda86849dde23f6293310b70c0
+#8 extracting sha256:405aa165b3ac61a5d93c2398a95cdd881401cceda86849dde23f6293310b70c0 1.5s done
+#8 DONE 75.0s
+
+#13 [build 2/6] WORKDIR /app
+#13 DONE 4.9s
+
+#14 [build 3/6] COPY pom.xml .
+#14 DONE 0.3s
+
+#15 [build 4/6] RUN mvn -B -q -ntp dependency:go-offline
+#15 DONE 174.7s
+
+#16 [build 5/6] COPY src ./src
+#16 DONE 0.3s
+
+#17 [build 6/6] RUN mvn -B -q -ntp package -DskipTests
+#17 DONE 12.2s
+
+#18 [stage-1 4/4] COPY --from=build /app/target/reservas.jar app.jar
+#18 DONE 0.7s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 3.9s done
+#19 exporting manifest sha256:bb34f5cefae34908df66bc6830bbee6fe6950b8e241ddb54c68b28900013ae2f 0.0s done
+#19 exporting config sha256:0043ddaf527884282b981008e5c80e41e89cd0c31e664c5b1b9966a6df392257 0.1s done
+#19 exporting attestation manifest sha256:b464bd6f2901e78f49a49d65f13c5223d431338c53961fd04e1f4026beff9cae 0.1s done
+#19 exporting manifest list sha256:4d6e056ac35f6c86ff7016b13c88b418e892d1e7340931f213b0f2c0291b8e56
+#19 exporting manifest list sha256:4d6e056ac35f6c86ff7016b13c88b418e892d1e7340931f213b0f2c0291b8e56 0.1s done
+#19 naming to docker.io/library/reservas:local done
+#19 unpacking to docker.io/library/reservas:local
+#19 unpacking to docker.io/library/reservas:local 3.2s done
+#19 DONE 7.6s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.3s
+ Image reservas:local Built 
+ Network reservas_default Creating 
+ Volume reservas_datos-postgres Creating 
+ Volume reservas_datos-postgres Creating 
+ Network reservas_default Creating 
+ Volume reservas_datos-postgres Created 
+ Volume reservas_datos-postgres Created 
+ Network reservas_default Created 
+ Network reservas_default Created 
+ Container reservas-postgres-1 Creating 
+ Container reservas-postgres-1 Created 
+ Container reservas-app-1 Creating 
+ Container reservas-app-1 Created 
+ Container reservas-postgres-1 Starting 
+ Container reservas-postgres-1 Started 
+ Container reservas-postgres-1 Waiting 
+ Container reservas-postgres-1 Healthy 
+ Container reservas-app-1 Starting 
+ Container reservas-app-1 Started 
+código de salida: 0

@@ -1,0 +1,27 @@
+== Runners registrados
+dyas-wsl | Linux | online | etiquetas: self-hosted, Linux, X64, dyas
+== Environment produccion
+nombre: produccion | politica: {'protected_branches': False, 'custom_branch_policies': True}
+  rama/tag permitido: main ( branch )
+  rama/tag permitido: v* ( tag )
+== Secretos del environment (solo nombres; GitHub no devuelve los valores)
+   CONSULTA_CLAVE actualizado 2026-11-03T02:34:07Z
+   GESTOR_CLAVE actualizado 2026-11-03T02:34:06Z
+   POSTGRES_PASSWORD actualizado 2026-11-03T02:34:05Z
+== Variables del environment
+   APP_URL = http://192.168.1.71:8090
+   CONSULTA_USUARIO = consulta
+   GESTOR_USUARIO = gestor
+   POSTGRES_DB = reservas
+   POSTGRES_USER = reservas
+== Variables del repositorio
+   DESPLIEGUE = activo
+== Ruleset proteger-main
+  estado: active
+  regla: pull_request {"required_approving_review_count": 1, "dismiss_stale_reviews_on_push": false, "required_reviewers": [], "require_code_owner_review": false, "require_last_push_approval": false, "required_review_thread_resolution": false, "require_extra_approval_for_unattributed_changes": true, "allowed_merge_method
+  regla: required_status_checks {"strict_required_status_checks_policy": false, "do_not_enforce_on_create": false, "required_status_checks": [{"context": "Build, pruebas, cobertura y arquitectura", "integration_id": 15368}, {"context": "SAST (CodeQL)", "integration_id": 15368}, {"context": "SCA (dependencias con Trivy)", "integrat
+  regla: non_fast_forward {}
+  regla: deletion {}
+  bypass: [{'actor_id': 5, 'actor_type': 'RepositoryRole', 'bypass_mode': 'pull_request'}]
+== Dependabot
+{"enabled":true,"paused":false}

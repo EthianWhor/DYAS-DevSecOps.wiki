@@ -1,0 +1,34 @@
+$ GITHUB_REPOSITORY=EthianWhor/DYAS-DevSecOps scripts/verificar-firma.sh ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d
+==> Descargando ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d para obtener su digest
+==> Verificando la firma de ghcr.io/ethianwhor/dyas-devsecops@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316
+    identidad esperada: ^https://github\.com/EthianWhor/DYAS-DevSecOps/\.github/workflows/cd\.yml@refs/(heads/main|tags/v[0-9]+\.[0-9]+\.[0-9]+)$
+
+Verification for ghcr.io/ethianwhor/dyas-devsecops@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+==> Firma válida: ghcr.io/ethianwhor/dyas-devsecops@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316
+ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316
+código de salida: 0
+
+$ GITHUB_REPOSITORY=CesarAVegaF312/DYAS-DevSecOps scripts/verificar-firma.sh ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d
+==> Descargando ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d para obtener su digest
+==> Verificando la firma de ghcr.io/ethianwhor/dyas-devsecops@sha256:f012522ef4b9154fb50bd3076fb452b093e1051ef9ddc5618ad3546cbcbd4316
+    identidad esperada: ^https://github\.com/CesarAVegaF312/DYAS-DevSecOps/\.github/workflows/cd\.yml@refs/(heads/main|tags/v[0-9]+\.[0-9]+\.[0-9]+)$
+Error: no matching attestations: failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value to match regex "^https://github\.com/CesarAVegaF312/DYAS-DevSecOps/\.github/workflows/cd\.yml@refs/(heads/main|tags/v[0-9]+\.[0-9]+\.[0-9]+)$", got "https://github.com/EthianWhor/DYAS-DevSecOps/.github/workflows/cd.yml@refs/heads/main"
+failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value to match regex "^https://github\.com/CesarAVegaF312/DYAS-DevSecOps/\.github/workflows/cd\.yml@refs/(heads/main|tags/v[0-9]+\.[0-9]+\.[0-9]+)$", got "https://github.com/EthianWhor/DYAS-DevSecOps/.github/workflows/cd.yml@refs/heads/main"
+error during command execution: no matching attestations: failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value to match regex "^https://github\.com/CesarAVegaF312/DYAS-DevSecOps/\.github/workflows/cd\.yml@refs/(heads/main|tags/v[0-9]+\.[0-9]+\.[0-9]+)$", got "https://github.com/EthianWhor/DYAS-DevSecOps/.github/workflows/cd.yml@refs/heads/main"
+failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value to match regex "^https://github\.com/CesarAVegaF312/DYAS-DevSecOps/\.github/workflows/cd\.yml@refs/(heads/main|tags/v[0-9]+\.[0-9]+\.[0-9]+)$", got "https://github.com/EthianWhor/DYAS-DevSecOps/.github/workflows/cd.yml@refs/heads/main"
+FIRMA NO VÁLIDA: ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d no fue firmada por el workflow cd.yml de CesarAVegaF312/DYAS-DevSecOps. No se despliega.
+código de salida: 1
+
+$ cosign verify-attestation --type cyclonedx (SBOM firmado)
+
+Verification for ghcr.io/ethianwhor/dyas-devsecops:sha-fe7565d --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+SBOM firmado por el pipeline
+código de salida: 0

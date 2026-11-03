@@ -1,0 +1,5 @@
+$ docker compose ps
+NAME                  IMAGE                  COMMAND                  SERVICE    CREATED          STATUS                                     PORTS
+reservas-app-1        reservas:local         "java -XX:MaxRAMPerc…"   app        8 seconds ago    Up Less than a second (health: starting)   0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+reservas-postgres-1   postgres:18.6-alpine   "docker-entrypoint.s…"   postgres   11 seconds ago   Up 6 seconds (healthy)                     127.0.0.1:5433->5432/tcp
+código de salida: 0

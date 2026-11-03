@@ -1,0 +1,877 @@
+﻿2026-11-03T03:25:30.3456166Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261021.618
+Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+Build Date: 2026-10-21T00:45:21Z
+Worker ID: {87b671be-4991-4d57-8ce9-5bc278475362}
+Region: eastus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261025.179.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+Packages: write
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-java@v6' (SHA:b843ebf9b913146b38da2eaa7aeddf76074ae1ad)
+Download action repository 'sigstore/cosign-installer@v4.1.2' (SHA:6f9f17788090df1f26f669e9d70d6ae9567deba6)
+Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: Publicar la imagen en GHCR
+##[group]Run actions/checkout@v7
+with:
+  repository: EthianWhor/DYAS-DevSecOps
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: EthianWhor/DYAS-DevSecOps
+##[group]Getting Git version info
+Working directory is '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+[command]/usr/bin/git version
+git version 2.56.0
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/a627cbea-6e39-4665-9ce3-4f9d35117c9b' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Deleting the contents of '/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/
+[command]/usr/bin/git remote add origin https://github.com/EthianWhor/DYAS-DevSecOps
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path /home/runner/work/_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/tags/v1.1.0:refs/tags/v1.1.0
+From https://github.com/EthianWhor/DYAS-DevSecOps
+ * [new tag]         v1.1.0     -> v1.1.0
+[command]/usr/bin/git tag --list v1.1.0
+v1.1.0
+[command]/usr/bin/git rev-parse refs/tags/v1.1.0^{commit}
+d47bc7020ec9937a4b1cd054eab08cda4988d043
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force refs/tags/v1.1.0
+Note: switching to 'refs/tags/v1.1.0'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at d47bc70 Fusiona la version 1.1.0 (#8)
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+d47bc7020ec9937a4b1cd054eab08cda4988d043
+##[group]Run actions/setup-java@v6
+with:
+  distribution: temurin
+  java-version: 21
+  cache: maven
+  java-package: jdk
+  check-latest: false
+  force-download: false
+  set-default: true
+  server-id: github
+  mvn-repositories-include-central: true
+  mvn-repositories-prioritize-central: true
+  overwrite-settings: true
+  cache-read-only: false
+  job-status: success
+  token: ***
+  show-download-progress: false
+  problem-matcher: true
+##[endgroup]
+##[group]Installed distributions
+Resolved Java 21.0.13+9 from tool-cache
+Setting Java 21.0.13+9 as the default
+
+Java configuration:
+  Distribution: temurin
+  Version: 21.0.13+9
+  Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+
+##[endgroup]
+Creating settings.xml with server-id: github
+Creating toolchains.xml for JDK version 21 from temurin
+Writing to /home/runner/.m2/settings.xml
+Writing to /home/runner/.m2/toolchains.xml
+Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+Cache hit for: setup-java-Linux-x64-maven-c33de0d72a2410f18e46d56c87e28dfa2b872ba2ecfdcab1913ca1b414bab7e2
+Received 134629086 of 134629086 (100.0%), 179.3 MBs/sec
+Cache Size: ~128 MB (134629086 B)
+[command]/usr/bin/tar -xf /home/runner/work/_temp/d4fe76b0-fc11-4764-8a03-2c5fac6133ad/cache.tzst -P -C /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps --use-compress-program unzstd
+Cache restored successfully
+Cache restored from key: setup-java-Linux-x64-maven-c33de0d72a2410f18e46d56c87e28dfa2b872ba2ecfdcab1913ca1b414bab7e2
+##[group]Run IMAGEN="ghcr.io/${GITHUB_REPOSITORY,,}"
+IMAGEN="ghcr.io/${GITHUB_REPOSITORY,,}"
+SHA_CORTO="${GITHUB_SHA::7}"
+if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+  VERSION="${GITHUB_REF_NAME#v}"
+else
+  VERSION="$(mvn -B -q -ntp help:evaluate -Dexpression=project.version -DforceStdout)"
+fi
+{
+  echo "imagen=$IMAGEN"
+  echo "version=$VERSION"
+  echo "tag-sha=sha-$SHA_CORTO"
+  echo "version-completa=$VERSION+sha.$SHA_CORTO"
+} >> "$GITHUB_OUTPUT"
+echo "Imagen: $IMAGEN:$VERSION y $IMAGEN:sha-$SHA_CORTO" >> "$GITHUB_STEP_SUMMARY"
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+##[group]Run docker build \
+docker build \
+  --build-arg VERSION="$VERSION_COMPLETA" \
+  --label org.opencontainers.image.source="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+  --label org.opencontainers.image.revision="$GITHUB_SHA" \
+  --label org.opencontainers.image.version="$VERSION" \
+  -t "$IMAGEN:$VERSION" -t "$IMAGEN:$TAG_SHA" .
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+  IMAGEN: ghcr.io/ethianwhor/dyas-devsecops
+  VERSION: 1.1.0
+  TAG_SHA: sha-d47bc70
+  VERSION_COMPLETA: 1.1.0+sha.d47bc70
+##[endgroup]
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.54kB done
+#1 DONE 0.0s
+
+#2 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [auth] library/maven:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-21-noble
+#4 DONE 0.4s
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble
+#5 DONE 0.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 296B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 67.96kB 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#8 resolve docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13 0.0s done
+#8 sha256:eb378d10a5e113f51ec9e0ac004a0fb7c26fa6608ca1b186510b42f2f8b551e0 2.46kB / 2.46kB 0.0s done
+#8 sha256:0cd29446e044422c73b427bd05b754e54704f32085bb1b809ccdfc1fda5580e2 159B / 159B 0.0s done
+#8 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 15.73MB / 53.10MB 0.2s
+#8 sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 16.97MB / 16.97MB 0.2s done
+#8 sha256:7a48b8f0e5c73d0cc2a85b008978396aa19d253dc1b96fdb0b769ee6dcbeca4a 29.77MB / 29.77MB 0.2s done
+#8 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 44.04MB / 53.10MB 0.3s
+#8 extracting sha256:7a48b8f0e5c73d0cc2a85b008978396aa19d253dc1b96fdb0b769ee6dcbeca4a
+#8 sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 53.10MB / 53.10MB 0.4s done
+#8 extracting sha256:7a48b8f0e5c73d0cc2a85b008978396aa19d253dc1b96fdb0b769ee6dcbeca4a 1.2s done
+#8 DONE 1.5s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 resolve docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 0.0s done
+#9 sha256:405aa165b3ac61a5d93c2398a95cdd881401cceda86849dde23f6293310b70c0 154B / 154B 0.0s done
+#9 sha256:a466b9e11010eac13b4d1ac50894b683c5fbc95be50dc4dedcdec9c979f98f96 851B / 851B 0.0s done
+#9 sha256:1bf7f7b7d02f74fa2a38d4325c84dcaf0e91faae8e30f221d86c841b0c4f6647 9.36MB / 9.36MB 0.1s done
+#9 sha256:49cf9009e0af3adc96baebc58dcde451a6858961e0c027ba7f7ba3075e7240ba 2.46kB / 2.46kB 0.0s done
+#9 sha256:f1408710f65cf2f33054c8d5b33ab1f5684c9ffcfc81bc01e550faec04fa9d0b 157B / 157B 0.0s done
+#9 sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 24.96MB / 24.96MB 0.2s done
+#9 sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 158.12MB / 158.12MB 0.8s done
+#9 sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1 22.95MB / 22.95MB 0.2s done
+#9 sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba 29.76MB / 29.76MB 0.2s done
+#9 extracting sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba
+#9 extracting sha256:edd1ed89f0d443580bd42e5a10cd8736aba5a3438b2a0645c2ebb50119bb0eba 1.0s done
+#9 DONE 1.6s
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#8 extracting sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5
+#8 extracting sha256:f44e2e21b3d11cac68b5894ef5d9e02ba06e161c7075a0bd3193b9362da37cf5 0.5s done
+#8 DONE 2.0s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1
+#9 extracting sha256:c5b9275bc0db751e2d75dfe63b7fe841f35111d72e930782de032d5d13d45ab1 0.6s done
+#9 DONE 2.3s
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#8 extracting sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515
+#8 extracting sha256:900af53e9abcc3947e1bbc14219aa681cfa7ab065cf80800eea4f5f43446c515 0.8s done
+#8 DONE 2.8s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318
+#9 ...
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre-noble@sha256:cd35bb33859641c5374415826a5951845104093eaa401cbe9d3d9023444f1c13
+#8 extracting sha256:0cd29446e044422c73b427bd05b754e54704f32085bb1b809ccdfc1fda5580e2 done
+#8 extracting sha256:eb378d10a5e113f51ec9e0ac004a0fb7c26fa6608ca1b186510b42f2f8b551e0 done
+#8 DONE 2.9s
+
+#10 [stage-1 2/4] RUN groupadd --system --gid 10001 reservas  && useradd --system --uid 10001 --gid reservas --no-create-home --shell /usr/sbin/nologin reservas
+#10 0.266 useradd warning: reservas's uid 10001 is greater than SYS_UID_MAX 999
+#10 ...
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:07bad0cccfa15aac629986ee3771c057c7690f9ce635dda839f652e54c911318 1.5s done
+#9 DONE 3.8s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:f1408710f65cf2f33054c8d5b33ab1f5684c9ffcfc81bc01e550faec04fa9d0b 0.0s done
+#9 extracting sha256:49cf9009e0af3adc96baebc58dcde451a6858961e0c027ba7f7ba3075e7240ba 0.1s done
+#9 DONE 3.9s
+
+#10 [stage-1 2/4] RUN groupadd --system --gid 10001 reservas  && useradd --system --uid 10001 --gid reservas --no-create-home --shell /usr/sbin/nologin reservas
+#10 ...
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:bd0bb49686d38ffc090c15f30d472cdb0354fb8cf46c03f21f4f2764d4e4efcd 1.1s done
+#9 DONE 5.0s
+
+#10 [stage-1 2/4] RUN groupadd --system --gid 10001 reservas  && useradd --system --uid 10001 --gid reservas --no-create-home --shell /usr/sbin/nologin reservas
+#10 DONE 2.2s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:1bf7f7b7d02f74fa2a38d4325c84dcaf0e91faae8e30f221d86c841b0c4f6647 0.1s done
+#9 extracting sha256:a466b9e11010eac13b4d1ac50894b683c5fbc95be50dc4dedcdec9c979f98f96 0.1s done
+#9 DONE 5.2s
+
+#11 [stage-1 3/4] WORKDIR /app
+#11 DONE 0.4s
+
+#9 [build 1/6] FROM docker.io/library/maven:3.9.16-eclipse-temurin-21-noble@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#9 extracting sha256:405aa165b3ac61a5d93c2398a95cdd881401cceda86849dde23f6293310b70c0 done
+#9 DONE 5.2s
+
+#12 [build 2/6] WORKDIR /app
+#12 DONE 0.1s
+
+#13 [build 3/6] COPY pom.xml .
+#13 DONE 0.0s
+
+#14 [build 4/6] RUN mvn -B -q -ntp dependency:go-offline
+#14 DONE 30.3s
+
+#15 [build 5/6] COPY src ./src
+#15 DONE 0.1s
+
+#16 [build 6/6] RUN mvn -B -q -ntp package -DskipTests
+#16 DONE 5.3s
+
+#17 [stage-1 4/4] COPY --from=build /app/target/reservas.jar app.jar
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 1.6s done
+#18 exporting manifest sha256:e72bba3971422f58ac7e561aa6a57c82376056d4c912c4a6a9e684e2aedb61eb done
+#18 exporting config sha256:b2f5e071fc317e8c2f16d75dc6c34fa5e00556e9ef69711676dccaee50c341f0 done
+#18 exporting attestation manifest sha256:60414d7e231cb0dfe666461695087aef4e482016145162f29b0a0f1fb0f32d62 done
+#18 exporting manifest list sha256:0540df763430290dd81edf0e6ad3d4e3470865d9dc076f9e8505eaf3929de15a done
+#18 naming to ghcr.io/ethianwhor/dyas-devsecops:1.1.0 done
+#18 unpacking to ghcr.io/ethianwhor/dyas-devsecops:1.1.0
+#18 unpacking to ghcr.io/ethianwhor/dyas-devsecops:1.1.0 0.3s done
+#18 naming to ghcr.io/ethianwhor/dyas-devsecops:sha-d47bc70 done
+#18 unpacking to ghcr.io/ethianwhor/dyas-devsecops:sha-d47bc70 done
+#18 DONE 1.9s
+##[group]Run scripts/escaneo-imagen.sh "ghcr.io/ethianwhor/dyas-devsecops:sha-d47bc70"
+scripts/escaneo-imagen.sh "ghcr.io/ethianwhor/dyas-devsecops:sha-d47bc70"
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+==> Reporte completo: reportes/trivy-imagen.json
+Unable to find image 'aquasec/trivy:0.76.0' locally
+0.76.0: Pulling from aquasec/trivy
+44136fa355b3: Already exists
+28e25cc2c5e5: Pulling fs layer
+2f5cf6d3a5d1: Pulling fs layer
+404cb589430b: Pulling fs layer
+28e25cc2c5e5: Download complete
+7d26bae1715b: Download complete
+404cb589430b: Download complete
+41bf5caf73d2: Download complete
+2f5cf6d3a5d1: Download complete
+404cb589430b: Pull complete
+28e25cc2c5e5: Pull complete
+2f5cf6d3a5d1: Pull complete
+Digest: sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222
+Status: Downloaded newer image for aquasec/trivy:0.76.0
+==> Quality gate: CRITICAL con corrección disponible
+2026-11-03T03:26:48Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-03T03:26:48Z	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-11-03T03:26:48Z	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=136
+2026-11-03T03:26:48Z	INFO	Number of language-specific files	num=1
+2026-11-03T03:26:48Z	INFO	[jar] Detecting vulnerabilities...
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────┬────────┬─────────────────┐
+│                            Target                            │  Type  │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ ghcr.io/ethianwhor/dyas-devsecops:sha-d47bc70 (ubuntu 24.04) │ ubuntu │        0        │
+├──────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/app.jar                                                  │  jar   │        0        │
+└──────────────────────────────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+📣 Notices:
+  - Version 0.76.1 of Trivy is now available, current version is 0.76.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+##[group]Run echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+  GITHUB_TOKEN: ***
+##[endgroup]
+
+WARNING! Your credentials are stored unencrypted in '/home/runner/.docker/config.json'.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/go/credential-store/
+Login Succeeded
+
+##[group]Run scripts/sbom.sh "ghcr.io/ethianwhor/dyas-devsecops:sha-d47bc70"
+scripts/sbom.sh "ghcr.io/ethianwhor/dyas-devsecops:sha-d47bc70"
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+==> Generando el SBOM de ghcr.io/ethianwhor/dyas-devsecops:sha-d47bc70 (CycloneDX)
+==> SBOM en reportes/sbom-imagen.cdx.json: 223 componentes (85 librerías Java, 136 paquetes del sistema operativo)
+##[group]Run docker push "$IMAGEN:$TAG_SHA"
+docker push "$IMAGEN:$TAG_SHA"
+docker push "$IMAGEN:$VERSION"
+# El digest (sha256:...) identifica el contenido de la imagen. Se firma el digest, no la etiqueta.
+REF_DIGEST="$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$IMAGEN:$TAG_SHA" | grep -F "$IMAGEN@" | head -1)"
+echo "ref-digest=$REF_DIGEST" >> "$GITHUB_OUTPUT"
+echo "Digest publicado: \`$REF_DIGEST\`" >> "$GITHUB_STEP_SUMMARY"
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+  IMAGEN: ghcr.io/ethianwhor/dyas-devsecops
+  VERSION: 1.1.0
+  TAG_SHA: sha-d47bc70
+##[endgroup]
+The push refers to repository [ghcr.io/ethianwhor/dyas-devsecops]
+8599cf78c79f: Waiting
+900af53e9abc: Waiting
+0cd29446e044: Waiting
+29a03962882b: Waiting
+cb43a58b3a45: Waiting
+a764f5125301: Waiting
+f44e2e21b3d1: Waiting
+7a48b8f0e5c7: Waiting
+eb378d10a5e1: Waiting
+8599cf78c79f: Waiting
+900af53e9abc: Layer already exists
+0cd29446e044: Layer already exists
+29a03962882b: Waiting
+cb43a58b3a45: Waiting
+a764f5125301: Waiting
+f44e2e21b3d1: Layer already exists
+7a48b8f0e5c7: Layer already exists
+eb378d10a5e1: Layer already exists
+cb43a58b3a45: Pushed
+a764f5125301: Pushed
+8599cf78c79f: Pushed
+29a03962882b: Pushed
+sha-d47bc70: digest: sha256:0540df763430290dd81edf0e6ad3d4e3470865d9dc076f9e8505eaf3929de15a size: 856
+The push refers to repository [ghcr.io/ethianwhor/dyas-devsecops]
+0cd29446e044: Waiting
+eb378d10a5e1: Layer already exists
+f44e2e21b3d1: Waiting
+cb43a58b3a45: Waiting
+a764f5125301: Waiting
+8599cf78c79f: Waiting
+29a03962882b: Waiting
+900af53e9abc: Waiting
+7a48b8f0e5c7: Waiting
+8599cf78c79f: Already exists
+29a03962882b: Layer already exists
+900af53e9abc: Layer already exists
+7a48b8f0e5c7: Layer already exists
+0cd29446e044: Layer already exists
+f44e2e21b3d1: Layer already exists
+cb43a58b3a45: Layer already exists
+a764f5125301: Layer already exists
+1.1.0: digest: sha256:0540df763430290dd81edf0e6ad3d4e3470865d9dc076f9e8505eaf3929de15a size: 856
+##[group]Run sigstore/cosign-installer@v4.1.2
+with:
+  cosign-release: v3.1.3
+  install-dir: $HOME/.cosign
+  use-sudo: false
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+##[start-action display=Run #!/bin/bash;id=__sigstore_cosign-installer.__run]
+##[group]Run #!/bin/bash
+#!/bin/bash
+# Substitute environment variables in install-dir input
+install_dir=$(envsubst <<<"${input_install_dir}")
+
+# cosign install script
+shopt -s expand_aliases
+if [ -z "$NO_COLOR" ]; then
+  alias log_info="echo -e \"\033[1;32mINFO\033[0m:\""
+  alias log_error="echo -e \"\033[1;31mERROR\033[0m:\""
+else
+  alias log_info="echo \"INFO:\""
+  alias log_error="echo \"ERROR:\""
+fi
+set -e
+
+CURL_RETRIES=3
+
+# This function helps compare versions.
+# Returns 0 if version1 >= version2, 1 otherwise.
+# Usage: is_version_ge "3.0.0" "$version_num"
+is_version_ge() {
+    [ "$(printf '%s\n' "$1" "$2" | sort -V | head -n1)" == "$1" ]
+}
+
+# Check for unsupported old versions (anything below v2.0.0)
+if [[ "${input_cosign_release}" != "main" ]]; then
+  # Extract version without 'v' prefix for comparison
+  version_num="${input_cosign_release}"
+  version_num="${version_num#v}"
+
+  # Check if version is less than v2.0.0
+  if ! is_version_ge "2.0.0" "$version_num"; then
+    log_error "cosign versions below v2.0.0 are no longer supported."
+    log_error "Requested version: ${input_cosign_release}"
+    log_error "Please use cosign v2.6.0 or later."
+    log_error "See https://github.com/sigstore/cosign/releases for available versions."
+    exit 1
+  fi
+fi
+
+mkdir -p "${install_dir}"
+
+if [[ "${input_cosign_release}" == "main" ]]; then
+  log_info "installing cosign via 'go install' from its main version"
+  GOBIN=$(go env GOPATH)/bin
+  go install github.com/sigstore/cosign/v3/cmd/cosign@main
+  ln -s "$GOBIN/cosign" "${install_dir}/cosign"
+  exit 0
+fi
+
+shaprog() {
+  case ${runner_os} in
+    Linux|linux)
+      sha256sum "$1" | cut -d' ' -f1
+      ;;
+    macOS|macos)
+      shasum -a256 "$1" | cut -d' ' -f1
+      ;;
+    Windows|windows)
+      powershell -command "(Get-FileHash $1 -Algorithm SHA256 | Select-Object -ExpandProperty Hash).ToLower()"
+      ;;
+    *)
+      log_error "unsupported OS ${runner_os}"
+      exit 1
+      ;;
+  esac
+}
+
+## curl -sL https://github.com/sigstore/cosign/releases/download/v3.0.6/cosign_checksums.txt |\
+##   gawk 'match($2,/^cosign-([[:alnum:]]+)-([[:alnum:]]+)(\.[[:alnum:]]+)?$/,a){printf "bootstrap_%s_%s_sha=\"%s\"\n",a[1],a[2],$1}' |\
+##   LANG=C sort
+bootstrap_version='v3.0.6'
+bootstrap_darwin_amd64_sha="4c3e7af8372d3ca3296e62fa56f23fcbb5721cc6ac1827900d398f110d7cd280"
+bootstrap_darwin_arm64_sha="5fadd012ae6381a6a29ff86a7d39aa873878852f1073fc90b15995961ecfb084"
+bootstrap_linux_amd64_sha="c956e5dfcac53d52bcf058360d579472f0c1d2d9b69f55209e256fe7783f4c74"
+bootstrap_linux_arm64_sha="bedac92e8c3729864e13d4a17048007cfafa79d5deca993a43a90ffe018ef2b8"
+bootstrap_linux_arm_sha="67bd25d32daff5664caf51208c95defcb2ad7ac1296f394fa677bb8bacee62f5"
+bootstrap_linux_ppc64le_sha="08c3e5e0a09c440f49e9a69d8639d37fbec522ec8c5c0ac805243b098e6ea512"
+bootstrap_linux_riscv64_sha="e25952e798958b0f9168d044153ccc353f5469ca4b71a1707dffad0534d27017"
+bootstrap_linux_s390x_sha="3cf4b769258ed9cc3c2a93268c0d5c1cc3fbd094af8df21035cbac8fb0d7c088"
+bootstrap_windows_amd64_sha="9b85a88ebff2d9dd30ff4984a6f61f2cedc232dd87d81fa7f2ff3c0ed96c241c"
+
+cosign_executable_name=cosign
+
+trap "popd >/dev/null" EXIT
+
+pushd "${install_dir}" > /dev/null
+
+case ${runner_os} in
+  Linux|linux)
+    case ${runner_arch} in
+      X64|amd64)
+        bootstrap_filename='cosign-linux-amd64'
+        bootstrap_sha=${bootstrap_linux_amd64_sha}
+        desired_cosign_filename='cosign-linux-amd64'
+        ;;
+
+      ARM|arm)
+        bootstrap_filename='cosign-linux-arm'
+        bootstrap_sha=${bootstrap_linux_arm_sha}
+        desired_cosign_filename='cosign-linux-arm'
+        ;;
+
+      ARM64|arm64)
+        bootstrap_filename='cosign-linux-arm64'
+        bootstrap_sha=${bootstrap_linux_arm64_sha}
+        desired_cosign_filename='cosign-linux-arm64'
+        ;;
+
+      *)
+        log_error "unsupported architecture ${runner_arch}"
+        exit 1
+        ;;
+    esac
+    ;;
+
+  macOS|macos)
+    case ${runner_arch} in
+      X64|amd64)
+        bootstrap_filename='cosign-darwin-amd64'
+        bootstrap_sha=${bootstrap_darwin_amd64_sha}
+        desired_cosign_filename='cosign-darwin-amd64'
+        ;;
+
+      ARM64|arm64)
+        bootstrap_filename='cosign-darwin-arm64'
+        bootstrap_sha=${bootstrap_darwin_arm64_sha}
+        desired_cosign_filename='cosign-darwin-arm64'
+        ;;
+
+      *)
+        log_error "unsupported architecture ${runner_arch}"
+        exit 1
+        ;;
+    esac
+    ;;
+
+  Windows|windows)
+    case ${runner_arch} in
+      X64|amd64)
+        bootstrap_filename='cosign-windows-amd64.exe'
+        bootstrap_sha=${bootstrap_windows_amd64_sha}
+        desired_cosign_filename='cosign-windows-amd64.exe'
+        cosign_executable_name=cosign.exe
+        ;;
+      *)
+        log_error "unsupported architecture ${runner_arch}"
+        exit 1
+        ;;
+    esac
+    ;;
+  *)
+    log_error "unsupported os ${runner_os}"
+    exit 1
+    ;;
+esac
+
+SUDO=
+if [[ "${input_use_sudo}" == "true" ]] && command -v sudo >/dev/null; then
+  SUDO=sudo
+fi
+
+expected_bootstrap_version_digest=${bootstrap_sha}
+log_info "Downloading bootstrap version '${bootstrap_version}' of cosign to verify version to be installed...\n      https://github.com/sigstore/cosign/releases/download/${bootstrap_version}/${bootstrap_filename}"
+$SUDO curl --retry "${CURL_RETRIES}" -fsSL "https://github.com/sigstore/cosign/releases/download/${bootstrap_version}/${bootstrap_filename}" -o "${cosign_executable_name}"
+shaBootstrap=$(shaprog "${cosign_executable_name}")
+if [[ "$shaBootstrap" != "${expected_bootstrap_version_digest}" ]]; then
+  log_error "Unable to validate cosign version: '${input_cosign_release}'"
+  exit 1
+fi
+$SUDO chmod +x "${cosign_executable_name}"
+
+# If the bootstrap and specified `cosign` releases are the same, we're done.
+if [[ "${input_cosign_release}" == "${bootstrap_version}" ]]; then
+  log_info "bootstrap version successfully verified and matches requested version so nothing else to do"
+  exit 0
+fi
+
+semver='^v([0-9]+\.){0,2}(\*|[0-9]+)(-?r?c?)(\.[0-9]+)$'
+if [[ "${input_cosign_release}" =~ $semver ]]; then
+  log_info "Custom cosign version '${input_cosign_release}' requested"
+else
+  log_error "Unable to validate requested cosign version: '${input_cosign_release}'"
+  exit 1
+fi
+
+# Download custom cosign
+log_info "Downloading platform-specific version '${input_cosign_release}' of cosign...\n      https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${desired_cosign_filename}"
+$SUDO curl --retry "${CURL_RETRIES}" -fsSL "https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${desired_cosign_filename}" -o "cosign_${input_cosign_release}"
+shaCustom=$(shaprog "cosign_${input_cosign_release}");
+
+# same hash means it is the same release
+if [[ "$shaCustom" != "$shaBootstrap" ]]; then
+  log_info "Downloading cosign public key '${input_cosign_release}' of cosign...\n    https://raw.githubusercontent.com/sigstore/cosign/${input_cosign_release}/release/release-cosign.pub"
+  RELEASE_COSIGN_PUB_KEY=https://raw.githubusercontent.com/sigstore/cosign/${input_cosign_release}/release/release-cosign.pub
+  RELEASE_COSIGN_PUB_KEY_SHA='f4cea466e5e887a45da5031757fa1d32655d83420639dc1758749b744179f126'
+
+  log_info "Verifying public key matches expected value"
+  $SUDO curl --retry "${CURL_RETRIES}" -fsSL "$RELEASE_COSIGN_PUB_KEY" -o public.key
+  sha_fetched_key=$(shaprog public.key)
+  if [[ "$sha_fetched_key" != "$RELEASE_COSIGN_PUB_KEY_SHA" ]]; then
+    log_error "Fetched public key does not match expected digest, exiting"
+    exit 1
+  fi
+
+  if is_version_ge "3.0.1" "$version_num"; then
+    # we're trying to get something greater than or equal to v3.0.1
+    keyless_signature_file=${desired_cosign_filename}.sigstore.json
+    log_info "Downloading keyless verification bundle for platform-specific '${input_cosign_release}' of cosign...\n      https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${keyless_signature_file}"
+    $SUDO curl --retry "${CURL_RETRIES}" -fsSLO "https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${keyless_signature_file}"
+
+    log_info "Using bootstrap cosign to verify keyless signature of desired cosign version"
+    "./${cosign_executable_name}" verify-blob --certificate-identity=keyless@projectsigstore.iam.gserviceaccount.com --certificate-oidc-issuer=https://accounts.google.com --bundle "${keyless_signature_file}" "cosign_${input_cosign_release}"
+
+    if is_version_ge "3.0.3" "$version_num"; then
+      # we're trying to get something greater than or equal to v3.0.3
+      kms_signature_file=${desired_cosign_filename}-kms.sigstore.json
+      log_info "Downloading KMS verification bundle for platform-specific '${input_cosign_release}' of cosign...\n      https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${kms_signature_file}"
+      $SUDO curl --retry "${CURL_RETRIES}" -fsSLO "https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${kms_signature_file}"
+
+      log_info "Using bootstrap cosign to verify signature of desired cosign version"
+      "./${cosign_executable_name}" verify-blob --key public.key --bundle "${kms_signature_file}" "cosign_${input_cosign_release}"
+    fi
+  else
+    signature_file=${desired_cosign_filename}.sig
+    log_info "Downloading detached signature for platform-specific '${input_cosign_release}' of cosign...\n      https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${signature_file}"
+    $SUDO curl --retry "${CURL_RETRIES}" -fsSLO "https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${signature_file}"
+
+    log_info "Using bootstrap cosign to verify signature of desired cosign version"
+    "./${cosign_executable_name}" verify-blob --key public.key --signature "${signature_file}" "cosign_${input_cosign_release}"
+  fi
+
+  $SUDO rm "${cosign_executable_name}"
+  $SUDO mv "cosign_${input_cosign_release}" "${cosign_executable_name}"
+  $SUDO chmod +x "${cosign_executable_name}"
+  log_info "Installation complete!"
+fi
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+  input_cosign_release: v3.1.3
+  input_install_dir: $HOME/.cosign
+  input_use_sudo: false
+  runner_arch: X64
+  runner_os: Linux
+##[endgroup]
+INFO: Downloading bootstrap version 'v3.0.6' of cosign to verify version to be installed...
+      https://github.com/sigstore/cosign/releases/download/v3.0.6/cosign-linux-amd64
+INFO: Custom cosign version 'v3.1.3' requested
+INFO: Downloading platform-specific version 'v3.1.3' of cosign...
+      https://github.com/sigstore/cosign/releases/download/v3.1.3/cosign-linux-amd64
+INFO: Downloading cosign public key 'v3.1.3' of cosign...
+    https://raw.githubusercontent.com/sigstore/cosign/v3.1.3/release/release-cosign.pub
+INFO: Verifying public key matches expected value
+INFO: Downloading keyless verification bundle for platform-specific 'v3.1.3' of cosign...
+      https://github.com/sigstore/cosign/releases/download/v3.1.3/cosign-linux-amd64.sigstore.json
+INFO: Using bootstrap cosign to verify keyless signature of desired cosign version
+Verified OK
+INFO: Downloading KMS verification bundle for platform-specific 'v3.1.3' of cosign...
+      https://github.com/sigstore/cosign/releases/download/v3.1.3/cosign-linux-amd64-kms.sigstore.json
+INFO: Using bootstrap cosign to verify signature of desired cosign version
+Verified OK
+INFO: Installation complete!
+##[end-action id=__sigstore_cosign-installer.__run;outcome=success;conclusion=success;duration_ms=3741]
+##[start-action display=Run envsubst <<<"${input_install_dir}" >> "$GITHUB_PATH";id=__sigstore_cosign-installer.__run_2]
+##[group]Run envsubst <<<"${input_install_dir}" >> "$GITHUB_PATH"
+envsubst <<<"${input_install_dir}" >> "$GITHUB_PATH"
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+  input_install_dir: $HOME/.cosign
+##[endgroup]
+##[end-action id=__sigstore_cosign-installer.__run_2;outcome=success;conclusion=success;duration_ms=11]
+##[start-action display=Run $install_dir = $ExecutionContext.InvokeCommand.ExpandString("${env:input_install_dir}");id=__sigstore_cosign-installer.__run_3]
+##[end-action id=__sigstore_cosign-installer.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+##[group]Run cosign sign --yes "$REF_DIGEST"
+cosign sign --yes "$REF_DIGEST"
+cosign attest --yes --type cyclonedx --predicate reportes/sbom-imagen.cdx.json "$REF_DIGEST"
+echo "Imagen firmada y SBOM adjunto: \`$REF_DIGEST\`" >> "$GITHUB_STEP_SUMMARY"
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+  REF_DIGEST: ghcr.io/ethianwhor/dyas-devsecops@sha256:0540df763430290dd81edf0e6ad3d4e3470865d9dc076f9e8505eaf3929de15a
+##[endgroup]
+Generating ephemeral keys...
+Signing artifact...
+Pushing signature to: ghcr.io/ethianwhor/dyas-devsecops
+Using payload from: reportes/sbom-imagen.cdx.json
+Generating ephemeral keys...
+Signing artifact...
+##[group]Run actions/upload-artifact@v7
+with:
+  name: sbom-imagen
+  path: reportes/sbom-imagen.cdx.json
+  if-no-files-found: ignore
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+With the provided path, there will be 1 file uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: sbom-imagen.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 20285
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is 5d0a2cb648ebb679540568d70bda1c233b31a35f28b6ff514e08cad76e88a8fe
+Finalizing artifact upload
+Artifact sbom-imagen successfully finalized. Artifact ID 13202345708
+Artifact sbom-imagen has been successfully uploaded! Final size is 20285 bytes. Artifact ID is 13202345708
+Artifact download URL: https://github.com/EthianWhor/DYAS-DevSecOps/actions/runs/41571280624/artifacts/13202345708
+##[group]Run docker logout ghcr.io
+docker logout ghcr.io
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+  MAVEN_ARGS: -ntp
+##[endgroup]
+Removing login credentials for ghcr.io
+Post job cleanup.
+Cache hit occurred on the primary key setup-java-Linux-x64-maven-c33de0d72a2410f18e46d56c87e28dfa2b872ba2ecfdcab1913ca1b414bab7e2, not saving cache.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.0
+Temporarily overriding HOME='/home/runner/work/_temp/43c4f4c4-ce80-4f50-8c4d-1ad085dbfacf' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path
+/home/runner/work/_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-690e13b4\-800b\-46ac\-9765\-40a120fd80bb\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DYAS-DevSecOps/DYAS-DevSecOps/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-690e13b4\-800b\-46ac\-9765\-40a120fd80bb\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-690e13b4\-800b\-46ac\-9765\-40a120fd80bb\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-690e13b4\-800b\-46ac\-9765\-40a120fd80bb\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-690e13b4-800b-46ac-9765-40a120fd80bb.config'
+Evaluate and set job outputs
+Set output 'imagen'
+Set output 'tag-sha'
+Set output 'version-completa'
+Cleaning up orphan processes
